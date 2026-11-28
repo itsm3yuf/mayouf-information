@@ -385,9 +385,9 @@ $("btnWeak").onclick = ()=>{
 };
 $("btnNext").onclick = next;
 $("btnSay").onclick = ()=>{ const was = S.voice; S.voice = true; readQuestion(); S.voice = was; };
-$("btnBack").onclick = ()=>{ hush(); clearInterval(tick); paintHome(); show("home"); };
+$("btnBack").onclick = ()=>{ hush(); clearInterval(tick); paintHome(); show("home"); if(updateWaiting) checkUpdate(false); };
 $("btnAgain").onclick = ()=> start(shuffle(ALL).slice(0,10));
-$("btnHome").onclick = ()=>{ paintHome(); show("home"); };
+$("btnHome").onclick = ()=>{ paintHome(); show("home"); if(updateWaiting) checkUpdate(false); };
 $("btnVoice").onclick = ()=>{ S.voice = !S.voice; store.set("voice",S.voice); if(!S.voice) hush(); paintHome(); };
 $("btnTimer").onclick = ()=>{ S.timer = !S.timer; store.set("timer",S.timer); paintHome(); };
 $("btnLang").onclick = ()=>{
@@ -398,8 +398,29 @@ $("btnLang").onclick = ()=>{
 window.__back = ()=>{ if($("home").classList.contains("on")) return false; $("btnBack").onclick(); return true; };
 
 // Install: Android offers a prompt; iPhone needs the Share menu
-const VERSION = "2.2.0";
+const VERSION = "2.2.1";
 $("ver").textContent = "Mayouf Information · v" + VERSION;
+// A phone keeps an installed app alive in the background, so reopening it does not reload the page.
+// Ask the site for its version whenever the app comes back to the front, and reload when it is newer.
+let updateWaiting = false;
+async function checkUpdate(force){
+  try{
+    const v = (await (await fetch("version.json?" + Date.now(), {cache:"no-store"})).json()).v;
+    if(!v || v === VERSION) return;
+    if(!force && !$("home").classList.contains("on")){ updateWaiting = true; return; }
+    // never reload twice for the same version, in case the site is still serving the old page
+    let tried = ""; try{ tried = sessionStorage.getItem("mq_upd") || ""; }catch(e){}
+    if(!force && tried === v) return;
+    try{ sessionStorage.setItem("mq_upd", v); }catch(e){}
+    try{ const reg = await navigator.serviceWorker.getRegistration(); if(reg) await reg.update(); }catch(e){}
+    try{ const ks = await caches.keys(); await Promise.all(ks.map(k=>caches.delete(k))); }catch(e){}
+    location.reload();
+  }catch(e){}
+}
+document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState === "visible") checkUpdate(false); });
+addEventListener("pageshow", ()=> checkUpdate(false));
+$("ver").onclick = ()=> checkUpdate(true);
+$("ver").style.cursor = "pointer"; $("ver").style.padding = "10px 0";
 let deferred = null;
 const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 addEventListener("beforeinstallprompt", e=>{ e.preventDefault(); deferred = e; if(!standalone) $("btnInstall").style.display = ""; });

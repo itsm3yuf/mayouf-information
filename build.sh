@@ -5,5 +5,6 @@ cd "$(dirname "$0")"
 V="${1:?version}"
 { echo "// Built by build.sh from data/ar-*.js. Do not edit."; echo "const AR = {};"; cat data/ar-ships.js data/ar-tugs.js data/ar-signals.js data/ar-buoys.js data/ar-equipment.js data/ar-distress.js data/ar-evacuation.js data/ar-fire.js data/ar-duties.js data/ar-z3.js; } > data/ar.js
 sed "s/__VERSION__/$V/" src.html > index.html
+printf '{"v":"%s"}\n' "$V" > version.json
 sed -i "s/^const CACHE = .*/const CACHE = \"mayouf-$V\";/" sw.js
 node check.js
