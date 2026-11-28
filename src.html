@@ -162,6 +162,7 @@ html[lang="ar"] .why b{direction:ltr;text-align:right;font-family:var(--latin)}
 <script src="data/en2.js"></script>
 <script src="data/en3.js"></script>
 <script src="data/ar.js"></script>
+<script src="voice-text.js"></script>
 <script>
 const CATS = [
   ["ships","السفن ومصطلحاتها","Ship knowledge"],
@@ -228,7 +229,27 @@ function speak(text, done){
     sayTimer = setTimeout(()=>{ try{ speechSynthesis.speak(u); }catch(e){ fin(); } }, busy ? 180 : 0);
   }catch(e){ fin(); }
 }
-function hush(){ clearTimeout(sayTimer); clearTimeout(autoTimer); autoTok++; try{ speechSynthesis.cancel(); }catch(e){} }
+// Arabic is read from recorded clips so it does not depend on the phone having an Arabic voice.
+// A clip that is missing or cannot load falls back to the phone's own voice for that sentence.
+const player = new Audio(); player.preload = "auto"; let seqTok = 0;
+function stopVoice(){ seqTok++; clearTimeout(sayTimer); try{ player.onended = player.onerror = null; player.pause(); }catch(e){} try{ speechSynthesis.cancel(); }catch(e){} }
+function say(parts, done){
+  stopVoice();
+  if(!S.voice) return done && done();
+  if(S.lang !== "ar") return speak(parts.join(" "), done);
+  const tok = seqTok; let i = 0;
+  const step = ()=>{
+    if(tok !== seqTok) return;
+    if(i >= parts.length) return done && done();
+    const text = VoiceText.clean(parts[i++]); let moved = false;
+    const on = fn => ()=>{ if(moved || tok !== seqTok) return; moved = true; player.onended = player.onerror = null; fn(); };
+    const fallback = on(()=> speak(text, ()=>{ if(tok === seqTok) step(); }));
+    player.onended = on(step); player.onerror = fallback;
+    try{ player.src = "voice/ar/" + VoiceText.key(text) + ".mp3"; const p = player.play(); if(p && p.catch) p.catch(fallback); }catch(e){ fallback(); }
+  };
+  step();
+}
+function hush(){ clearTimeout(autoTimer); autoTok++; stopVoice(); }
 
 function paintHome(){
   const L = t();
@@ -310,8 +331,9 @@ function mark(){
   $("btnNext").disabled = false;
 }
 function readQuestion(){
-  const q = tx(run.items[run.i]), L = t();
-  speak(q[0] + " " + run.order.map((k,n)=> L.spoken[n] + ": " + q[k] + ".").join(" "));
+  const q = tx(run.items[run.i]), L = t(), parts = [q[0]];
+  run.order.forEach((k,n)=>{ parts.push(S.lang==="ar" ? L.spoken[n] : L.spoken[n] + ":"); parts.push(S.lang==="ar" ? q[k] : q[k] + "."); });
+  say(parts);
 }
 
 function answer(k){
@@ -322,14 +344,15 @@ function answer(k){
   S.prog[it.id] = ok ? 1 : 0;
   store.set("prog",S.prog); store.set("seen",S.seen); store.set("hit",S.hit);
   const letter = L.spoken[run.order.indexOf(1)];
-  const line = L.ans + " " + letter + ". " + q[1] + ". " + q[6];
+  const parts = S.lang==="ar" ? [L.ans + " " + letter, q[1], q[6]] : [L.ans + " " + letter + ".", q[1] + ".", q[6]];
+  const line = parts.join(" ");
   clearTimeout(autoTimer);
-  if(ok){ speak(line); return; }
+  if(ok){ say(parts); return; }
   // Wrong answer: read the correct one, then move on without waiting for a tap
   const tok = ++autoTok, at = run, idx = run.i;
   const go = ()=>{ clearTimeout(autoTimer); autoTimer = setTimeout(()=>{ if(tok===autoTok && run===at && run.i===idx && $("quiz").classList.contains("on")) next(); }, 900); };
   if(S.voice && "speechSynthesis" in window){
-    speak(line, go);
+    say(parts, go);
     // safety net if the phone never reports the end of speech
     autoTimer = setTimeout(()=>{ if(tok===autoTok) go(); }, Math.min(40000, 6000 + line.length*110));
   } else autoTimer = setTimeout(()=>{ if(tok===autoTok) go(); }, 3500);
