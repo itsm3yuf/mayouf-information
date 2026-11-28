@@ -107,6 +107,11 @@ html[lang="ar"] .q{font-family:var(--body);font-weight:700;line-height:1.5;font-
 html[lang="ar"] .opt,html[lang="ar"] .why,html[lang="ar"] .rev{font-family:var(--body);line-height:1.55}
 html[lang="ar"] .tag{letter-spacing:0;font-family:var(--body);font-size:13px}
 html[lang="ar"] .why b{direction:ltr;text-align:right;font-family:var(--latin)}
+.pic{margin:0;display:none;border-radius:14px;overflow:hidden;background:#04101a;border:1.5px solid var(--rail)}
+.pic.on{display:block}
+.pic img{display:block;width:100%;height:170px;object-fit:cover}
+.pic.flag img{object-fit:contain;height:130px;padding:14px;box-sizing:border-box;background:#0c212c}
+.pic figcaption{font-family:var(--latin);font-size:10.5px;color:#6f8790;padding:4px 10px;direction:ltr;text-align:left}
 .tip{background:var(--deck);border:1.5px dashed var(--amber);border-radius:14px;padding:12px 14px;font-size:14px;display:none}
 .tip.on{display:block}
 .ver{font-size:11.5px;color:#6f8790;direction:ltr;text-align:center;margin:0}
@@ -146,6 +151,7 @@ html[lang="ar"] .why b{direction:ltr;text-align:right;font-family:var(--latin)}
     <div class="qhead"><button class="back" id="btnBack"></button><span id="qCount" dir="ltr"></span></div>
     <div class="track"><i id="qTrack"></i></div>
     <div class="tag" id="qTag"></div>
+    <figure class="pic" id="qPic"><img id="qImg" alt=""><figcaption id="qCred"></figcaption></figure>
     <div class="q" id="qText"></div>
     <div class="timer" id="timer"><i id="timerBar"></i></div>
     <div class="opts" id="opts"></div>
@@ -166,6 +172,7 @@ html[lang="ar"] .why b{direction:ltr;text-align:right;font-family:var(--latin)}
 <script src="data/en3.js"></script>
 <script src="data/ar.js"></script>
 <script src="voice-text.js"></script>
+<script src="data/img.js"></script>
 <script>
 const CATS = [
   ["ships","السفن ومصطلحاتها","Ship knowledge"],
@@ -195,6 +202,34 @@ let run = null, tick = null, autoTimer = null, autoTok = 0;
 const ALL = []; CATS.forEach(([id])=> BANK[id].forEach((q,i)=> ALL.push({id:id+":"+i,cat:id,n:i,q})));
 const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]} return a };
 const t = () => T[S.lang];
+// Picture for a question: the exact flag when the question is about one, else a photo of its subject, else the chapter's photo
+const PIC_RULES = [
+  [/anchor|windlass|shackle|hawse|gypsy|bitter end|spurling|chain locker|scope/, "anchor"],
+  [/mooring|fairlead|bitts|spring line|breast line/, "mooring"],
+  [/load line|plimsoll|freeboard/, "loadline"], [/dry-dock/, "drydock"],
+  [/bulk cargo|imsbc|group a solid|angle of repose/, "bulk"], [/tanker|type a ship/, "tanker"],
+  [/cardinal|isolated danger|safe water|special mark|wreck/, "cardinal"], [/lateral|iala|preferred channel/, "lateral"],
+  [/radar|arpa|cpa|ecdis|racon|vrm|\bais\b/, "radar"],
+  [/epirb|sart|cospas|locating device/, "epirb"],
+  [/vhf|channel|mayday|pan pan|securite|dsc|navtex|seelonce|distress (call|message|alert)/, "vhf"],
+  [/immersion suit|thermal protective|tpa/, "immersion"], [/extinguisher|co2|foam/, "extinguisher"],
+  [/tow|tug|bollard pull|girting|asd/, "tug"], [/bridge windows|look-out|officer of the watch|pilot/, "bridge"],
+  [/\bimo\b|solas chapter|stcw|isps|ism code|maritime labour/, "imo"], [/oil|marpol|sewage|garbage|sulphur|ballast water/, "oil"]
+];
+const PIC_CHAPTER = {ships:"ship",tugs:"tug",signals:"ship",buoys:"lateral",equipment:"radar",distress:"epirb",evacuation:"immersion",fire:"firedrill",duties:"imo",pollution:"oil"};
+function picFor(it){
+  const q = it.q[0], f = q.match(/code flags? ([A-Z])\b/);
+  if(f && IMG_CREDIT["flag-" + f[1].toLowerCase() + ".png"]) return "flag-" + f[1].toLowerCase() + ".png";
+  const low = q.toLowerCase(), hit = PIC_RULES.find(r => r[0].test(low));
+  return (hit ? hit[1] : PIC_CHAPTER[it.cat]) + ".jpg";
+}
+function paintPic(it){
+  const name = picFor(it), fig = $("qPic"), img = $("qImg");
+  fig.classList.toggle("flag", name.indexOf("flag-") === 0);
+  img.onload = ()=> fig.classList.add("on"); img.onerror = ()=> fig.classList.remove("on");
+  if(img.getAttribute("data-n") !== name){ fig.classList.remove("on"); img.setAttribute("data-n", name); img.src = "img/" + name; }
+  $("qCred").textContent = (IMG_CREDIT[name] || "") + " · Wikimedia Commons";
+}
 // Text of one question in the current language: [question, correct, wrong, wrong, wrong, reference, explanation]
 function tx(it){
   const q = it.q;
@@ -307,7 +342,7 @@ function paintQ(){
   const it = run.items[run.i], q = tx(it), L = t();
   $("qCount").textContent = (run.i+1)+" / "+run.items.length;
   $("qTrack").style.width = (100*run.i/run.items.length)+"%";
-  $("qTag").textContent = catName(it.cat);
+  $("qTag").textContent = catName(it.cat); paintPic(it);
   $("qText").textContent = q[0];
   $("why").classList.toggle("on", run.answered);
   $("btnNext").disabled = !run.answered;
@@ -401,7 +436,7 @@ $("btnLang").onclick = ()=>{
 window.__back = ()=>{ if($("home").classList.contains("on")) return false; $("btnBack").onclick(); return true; };
 
 // Install: Android offers a prompt; iPhone needs the Share menu
-const VERSION = "2.3.0";
+const VERSION = "2.4.0";
 $("ver").textContent = "Mayouf Information · v" + VERSION;
 // A phone keeps an installed app alive in the background, so reopening it does not reload the page.
 // Ask the site for its version whenever the app comes back to the front, and reload when it is newer.

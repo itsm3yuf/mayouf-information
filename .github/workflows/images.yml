@@ -1,0 +1,31 @@
+name: Pictures
+# Fetches the pictures listed in scripts/images.json and publishes them with the site.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/images.json", "scripts/get_images.py", ".github/workflows/images.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: voice
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 scripts/get_images.py
+      - name: Publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A img
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Pictures"
+          git pull -q --rebase -X theirs origin main
+          git push -q origin HEAD:main
+          git push -q origin HEAD:gh-pages
