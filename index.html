@@ -170,6 +170,7 @@ html[lang="ar"] .why b{direction:ltr;text-align:right;font-family:var(--latin)}
 <script src="data/en1.js"></script>
 <script src="data/en2.js"></script>
 <script src="data/en3.js"></script>
+<script src="data/en4.js"></script>
 <script src="data/ar.js"></script>
 <script src="voice-text.js"></script>
 <script src="data/img.js"></script>
@@ -441,7 +442,7 @@ $("btnLang").onclick = ()=>{
 window.__back = ()=>{ if($("home").classList.contains("on")) return false; $("btnBack").onclick(); return true; };
 
 // Install: Android offers a prompt; iPhone needs the Share menu
-const VERSION = "2.4.1";
+const VERSION = "2.5.0";
 $("ver").textContent = "Mayouf Information · v" + VERSION;
 // A phone keeps an installed app alive in the background, so reopening it does not reload the page.
 // Ask the site for its version whenever the app comes back to the front, and reload when it is newer.
