@@ -176,7 +176,7 @@ const CATS = [
   ["pollution","منع التلوث MARPOL","Pollution prevention (MARPOL)"],
 ];
 const T = {
-  ar:{title:"اختبر معلوماتك البحرية",sub:"أسئلة قصيرة بالصوت، مع الإجابة والمادة المرجعية.",total:"سؤال في البنك",done:"أجبتها صح",acc:"دقتك",mix:"اختبار سريع: 10 أسئلة من كل الأبواب",weak:"راجع أخطائي",cats:"الأبواب",note:"تقدمك يُحفظ على هذا الجهاز فقط. اضغط EN لتحويل الأسئلة والصوت إلى الإنجليزية.",back:"‹ خروج",next:"التالي",finish:"النتيجة",say:"اقرأ",again:"اختبار جديد",home:"الرئيسية",review:"الأسئلة التي أخطأت فيها",noWrong:"لا أخطاء في هذا الاختبار.",voice:"الصوت",timer:"مؤقت",lang:"EN",of:"من",line:(c,n)=>`${c} صحيحة من ${n}`,q:"سؤال",noWeak:"لا توجد أخطاء محفوظة بعد.",install:"ثبّت التطبيق على الهاتف",ios:"للتثبيت على آيفون: اضغط زر المشاركة في سفاري ثم اختر «إضافة إلى الشاشة الرئيسية».",noVoice:"لا يوجد صوت عربي على هذا الجهاز. فعّل صوتًا عربيًا من إعدادات تحويل النص إلى كلام، أو حوّل إلى EN.",ans:"الإجابة الصحيحة",letters:["أ","ب","ج","د"],spoken:["ألف","باء","جيم","دال"]},
+  ar:{title:"اختبر معلوماتك البحرية",sub:"أسئلة قصيرة بالصوت، مع الإجابة والمادة المرجعية.",total:"سؤال في البنك",done:"أجبتها صح",acc:"دقتك",mix:"اختبار سريع: 10 أسئلة من كل الأبواب",weak:"راجع أخطائي",cats:"الأبواب",note:"تقدمك يُحفظ على هذا الجهاز فقط. اضغط EN لتحويل الأسئلة والصوت إلى الإنجليزية.",back:"‹ خروج",next:"التالي",finish:"النتيجة",say:"اقرأ",again:"اختبار جديد",home:"الرئيسية",review:"الأسئلة التي أخطأت فيها",noWrong:"لا أخطاء في هذا الاختبار.",voice:"الصوت",timer:"مؤقت",lang:"EN",of:"من",line:(c,n)=>`${c} صحيحة من ${n}`,q:"سؤال",noWeak:"لا توجد أخطاء محفوظة بعد.",install:"ثبّت التطبيق على الهاتف",ios:"للتثبيت على آيفون: اضغط زر المشاركة في سفاري ثم اختر «إضافة إلى الشاشة الرئيسية».",noVoice:"لا يوجد صوت عربي على هذا الهاتف. أندرويد: الإعدادات ← تحويل النص إلى كلام ← محرك Google ← تثبيت بيانات الصوت ← العربية. آيفون: الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات ← العربية.",ans:"الإجابة الصحيحة",letters:["أ","ب","ج","د"],spoken:["ألف","باء","جيم","دال"]},
   en:{title:"Test your maritime knowledge",sub:"Short spoken questions, each with the answer and its reference.",total:"questions",done:"answered right",acc:"accuracy",mix:"Quick quiz: 10 questions from all chapters",weak:"Review my mistakes",cats:"Chapters",note:"Your progress is saved on this device only. Tap ع for Arabic questions and voice.",back:"‹ Exit",next:"Next",finish:"Result",say:"Read",again:"New quiz",home:"Home",review:"Questions you missed",noWrong:"No mistakes in this quiz.",voice:"Voice",timer:"Timer",lang:"ع",of:"of",line:(c,n)=>`${c} correct out of ${n}`,q:"questions",noWeak:"No saved mistakes yet.",install:"Install the app on this phone",ios:"To install on iPhone: tap the Share button in Safari, then choose “Add to Home Screen”.",noVoice:"",ans:"The answer is",letters:["A","B","C","D"],spoken:["A","B","C","D"]}
 };
 const $ = id => document.getElementById(id);
@@ -187,7 +187,7 @@ const store = {
 const S = { lang:store.get("lang","ar"), voice:store.get("voice",true), timer:store.get("timer",false),
             prog:store.get("prog",{}), seen:store.get("seen",0), hit:store.get("hit",0) };
 // prog: { "cat:index": 1 (right last time) | 0 (wrong last time) }
-let run = null, tick = null;
+let run = null, tick = null, autoTimer = null, autoTok = 0;
 const ALL = []; CATS.forEach(([id])=> BANK[id].forEach((q,i)=> ALL.push({id:id+":"+i,cat:id,n:i,q})));
 const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]} return a };
 const t = () => T[S.lang];
@@ -207,21 +207,28 @@ function pickVoice(lang){
   if(lang==="ar") return vs.find(v=>/^ar[-_]SA/i.test(v.lang)) || vs.find(v=>/^ar/i.test(v.lang)) || null;
   return vs.find(v=>/^en[-_]GB/i.test(v.lang)) || vs.find(v=>/^en/i.test(v.lang)) || null;
 }
-function speak(text){
+let sayTimer = null;
+// Speaks text in the current language. done() is called once when the speech ends, fails, or cannot start.
+function speak(text, done){
+  let fired = false; const fin = ()=>{ if(fired) return; fired = true; if(done) done(); };
   try{
-    if(!S.voice || !("speechSynthesis" in window)) return;
-    speechSynthesis.cancel();
+    if(!S.voice || !("speechSynthesis" in window)) return fin();
     const ar = S.lang==="ar";
     // In Arabic, the English term kept in brackets is for the eye only
     if(ar) text = text.replace(/\s*\([^()\u0600-\u06FF]*\)/g, "");
     const u = new SpeechSynthesisUtterance(text); u.lang = ar ? "ar-SA" : "en-GB"; u.rate = ar ? 0.9 : 0.95;
     const v = pickVoice(S.lang);
-    if(v) u.voice = v;
-    else if(ar && speechSynthesis.getVoices().length){ $("note").textContent = T.ar.noVoice; return; }
-    speechSynthesis.speak(u);
-  }catch(e){}
+    if(v){ u.voice = v; u.lang = v.lang.replace("_","-"); }
+    // No Arabic voice listed: still try, the phone's speech engine may fetch one. Tell the user how to add it.
+    else if(ar && speechSynthesis.getVoices().length) $("note").textContent = T.ar.noVoice;
+    u.onend = fin; u.onerror = fin;
+    const busy = speechSynthesis.speaking || speechSynthesis.pending;
+    speechSynthesis.cancel(); clearTimeout(sayTimer);
+    // Android drops a speak() that follows cancel() at once, so wait a moment when something was playing
+    sayTimer = setTimeout(()=>{ try{ speechSynthesis.speak(u); }catch(e){ fin(); } }, busy ? 180 : 0);
+  }catch(e){ fin(); }
 }
-function hush(){ try{ speechSynthesis.cancel(); }catch(e){} }
+function hush(){ clearTimeout(sayTimer); clearTimeout(autoTimer); autoTok++; try{ speechSynthesis.cancel(); }catch(e){} }
 
 function paintHome(){
   const L = t();
@@ -315,7 +322,17 @@ function answer(k){
   S.prog[it.id] = ok ? 1 : 0;
   store.set("prog",S.prog); store.set("seen",S.seen); store.set("hit",S.hit);
   const letter = L.spoken[run.order.indexOf(1)];
-  speak(L.ans + " " + letter + ". " + q[1] + ". " + q[6]);
+  const line = L.ans + " " + letter + ". " + q[1] + ". " + q[6];
+  clearTimeout(autoTimer);
+  if(ok){ speak(line); return; }
+  // Wrong answer: read the correct one, then move on without waiting for a tap
+  const tok = ++autoTok, at = run, idx = run.i;
+  const go = ()=>{ clearTimeout(autoTimer); autoTimer = setTimeout(()=>{ if(tok===autoTok && run===at && run.i===idx && $("quiz").classList.contains("on")) next(); }, 900); };
+  if(S.voice && "speechSynthesis" in window){
+    speak(line, go);
+    // safety net if the phone never reports the end of speech
+    autoTimer = setTimeout(()=>{ if(tok===autoTok) go(); }, Math.min(40000, 6000 + line.length*110));
+  } else autoTimer = setTimeout(()=>{ if(tok===autoTok) go(); }, 3500);
 }
 
 function next(){
