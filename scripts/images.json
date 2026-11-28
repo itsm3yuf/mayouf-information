@@ -387,5 +387,110 @@
   "src": "ICS Zulu.svg",
   "credit": "Wikimedia Commons, public domain",
   "width": 420
+ },
+ {
+  "name": "bow.jpg",
+  "src": "Bow of MS Stena Danica crossing Kattegat.jpg",
+  "credit": "W.carter, CC0",
+  "cat": "ships",
+  "q": "What is the front part of a ship called"
+ },
+ {
+  "name": "stern.jpg",
+  "src": "Stern view of ship Gunnar Thorson.jpg",
+  "credit": "W.carter, CC BY-SA 4.0",
+  "cat": "ships",
+  "q": "What is the rear part of a ship called"
+ },
+ {
+  "name": "bilgekeel.jpg",
+  "src": "Bilge keeled Konsort.JPG",
+  "credit": "Nosyard, CC BY-SA 3.0",
+  "cat": "ships",
+  "q": "purpose of bilge keels"
+ },
+ {
+  "name": "hawse.jpg",
+  "src": "Mayan Queen IV anchor hawse pipe Tallinn 26 May 2013.JPG",
+  "credit": "Pjotr Mahhonin, CC BY-SA 3.0",
+  "cat": "ships",
+  "q": "What passes through the hawse pipe"
+ },
+ {
+  "name": "stopper.jpg",
+  "src": "Securing a Chain Stopper DVIDS176175.jpg",
+  "credit": "Rosalie Garcia, public domain",
+  "cat": "ships",
+  "q": "takes the load of the anchor cable off the windlass"
+ },
+ {
+  "name": "thruster.jpg",
+  "src": "Brosen bowthruster pharos.jpg",
+  "credit": "Brosen, CC BY 2.5",
+  "cat": "ships",
+  "q": "When is a bow thruster most effective"
+ },
+ {
+  "name": "dbottom.jpg",
+  "src": "Double bottoms of the first SD14 (15944603685).jpg",
+  "credit": "Tyne & Wear Archives, no known restrictions",
+  "cat": "ships",
+  "q": "What is the double bottom"
+ },
+ {
+  "name": "wtdoor.jpg",
+  "src": "Watertight door Abeille Bourbon.jpg",
+  "credit": "Hervé Cozanet, CC BY-SA 3.0",
+  "cat": "ships",
+  "q": "What is a bulkhead"
+ },
+ {
+  "name": "keel.jpg",
+  "src": "Liberty ship construction 02 keel laying.jpg",
+  "credit": "U.S. Office of War Information, public domain",
+  "cat": "ships",
+  "q": "What is the keel"
+ },
+ {
+  "name": "heavylift.jpg",
+  "src": "Heavy-lif ship loading cranes.JPG",
+  "credit": "Danny Cornelissen",
+  "cat": "ships",
+  "q": "lifts a heavy load from the quay"
+ },
+ {
+  "name": "pitching.jpg",
+  "src": "USS Lunga Point (CVE-94) rolling and pitching in heavy seas, in October 1945.jpg",
+  "credit": "U.S. Navy, public domain",
+  "cat": "ships",
+  "q": "What is pitching"
+ },
+ {
+  "name": "ballast.jpg",
+  "src": "CSIRO ScienceImage 1006 Discharging ballast water.jpg",
+  "credit": "CSIRO, CC BY 3.0",
+  "cat": "ships",
+  "q": "Why does a ship carry ballast water"
+ },
+ {
+  "name": "prop.jpg",
+  "src": "Rudder and propeller Beached fishing vessel Nørre Vorupør Denmark 2017-04-14.jpg",
+  "credit": "Kim Hansen, CC BY-SA 4.0",
+  "cat": "ships",
+  "q": "single right-handed propeller"
+ },
+ {
+  "name": "quarter.jpg",
+  "src": "Stern quarter view of 'Nicola' on sea trials (16003263945).jpg",
+  "credit": "Tyne & Wear Archives, no known restrictions",
+  "cat": "ships",
+  "q": "What is the quarter of a ship"
+ },
+ {
+  "name": "airdraft.jpg",
+  "src": "The Dutch Ship Djambi, passing under the Sydney Harbour Bridge, 1932.jpg",
+  "credit": "Tyrrell Collection, CC0",
+  "cat": "ships",
+  "q": "height from the waterline to the highest point"
  }
 ]
