@@ -1,6 +1,6 @@
 // Checks the English bank and the Arabic text line up and are well formed.
 const fs = require("fs");
-const src = ["data/en1.js","data/en2.js","data/ar.js"].map(f=>fs.readFileSync(__dirname+"/"+f,"utf8")).join("\n") + "\nmodule.exports={BANK,AR};";
+const src = ["data/en1.js","data/en2.js","data/en3.js","data/ar.js"].map(f=>fs.readFileSync(__dirname+"/"+f,"utf8")).join("\n") + "\nmodule.exports={BANK,AR};";
 const m = {exports:{}}; new Function("module", src)(m);
 const {BANK, AR} = m.exports; let n = 0, bad = 0; const seen = new Set(), seenAr = new Set();
 const fail = (...a)=>{ bad++; console.log(...a); };
