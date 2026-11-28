@@ -183,6 +183,9 @@ const CATS = [
   ["fire","الحريق والمواد الخطرة","Fire and dangerous goods"],
   ["duties","المهام والاتفاقيات","Duties and conventions"],
   ["pollution","منع التلوث MARPOL","Pollution prevention (MARPOL)"],
+  ["seamanship","الرباط والمخطاف والحبال","Mooring, anchoring and ropework"],
+  ["weather","الطقس والمد والجزر","Weather and tides"],
+  ["navigation","الملاحة والخرائط","Navigation and charts"],
 ];
 const T = {
   ar:{title:"اختبر معلوماتك البحرية",sub:"أسئلة قصيرة بالصوت، مع الإجابة والمادة المرجعية.",total:"سؤال في البنك",done:"أجبتها صح",acc:"دقتك",mix:"اختبار سريع: 10 أسئلة من كل الأبواب",weak:"راجع أخطائي",cats:"الأبواب",note:"تقدمك يُحفظ على هذا الجهاز فقط. اضغط EN لتحويل الأسئلة والصوت إلى الإنجليزية.",back:"‹ خروج",next:"التالي",finish:"النتيجة",say:"اقرأ",again:"اختبار جديد",home:"الرئيسية",review:"الأسئلة التي أخطأت فيها",noWrong:"لا أخطاء في هذا الاختبار.",voice:"الصوت",timer:"مؤقت",lang:"EN",of:"من",line:(c,n)=>`${c} صحيحة من ${n}`,q:"سؤال",noWeak:"لا توجد أخطاء محفوظة بعد.",refresh:"تحديث البرنامج",offline:"تعذر الاتصال بالموقع. تأكد من الإنترنت ثم اضغط زر التحديث مرة ثانية.",install:"ثبّت التطبيق على الهاتف",ios:"للتثبيت على آيفون: اضغط زر المشاركة في سفاري ثم اختر «إضافة إلى الشاشة الرئيسية».",noVoice:"لا يوجد صوت عربي على هذا الهاتف. أندرويد: الإعدادات ← تحويل النص إلى كلام ← محرك Google ← تثبيت بيانات الصوت ← العربية. آيفون: الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات ← العربية.",ans:"الإجابة الصحيحة رقم",letters:["1","2","3","4"],spoken:["واحد","اثنان","ثلاثة","أربعة"]},
@@ -432,7 +435,7 @@ $("btnLang").onclick = ()=>{
 window.__back = ()=>{ if($("home").classList.contains("on")) return false; $("btnBack").onclick(); return true; };
 
 // Install: Android offers a prompt; iPhone needs the Share menu
-const VERSION = "2.11.0";
+const VERSION = "2.12.0";
 $("ver").textContent = "Mayouf Information · v" + VERSION;
 // A phone keeps an installed app alive in the background, so reopening it does not reload the page.
 // Ask the site for its version whenever the app comes back to the front, and reload when it is newer.
