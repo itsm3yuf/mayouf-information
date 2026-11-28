@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mayouf Information</title>
+<meta name="description" content="Maritime quiz with voice, in Arabic and English.">
+<meta name="theme-color" content="#06131b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mayouf Info">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;800&family=Fira+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* One visual world: a ship's bridge at night. Single dark theme by choice.
+   Layout: one phone-width column; home = hero + chapter list, quiz = question card + four rows. */
+:root{
+  color-scheme: dark;
+  --sea:#06131b; --deck:#0c212c; --rail:#1d3c49; --ink:#f1f5f6; --mute:#9db3ba;
+  --amber:#ffb02e; --good:#2ecc84; --bad:#ff6b5e;
+  --display:"Bitter","IBM Plex Sans Arabic",Georgia,serif;
+  --body:"IBM Plex Sans Arabic","Fira Sans",system-ui,sans-serif;
+  --latin:"Fira Sans","IBM Plex Sans Arabic",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--sea);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.app{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+.screen{display:none;flex-direction:column;gap:18px;padding:0 16px 28px;flex:1}
+.screen.on{display:flex}
+
+/* top bar */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 16px 10px;border-bottom:2px solid var(--amber);margin:0 16px}
+.brand{font-family:var(--latin);font-weight:600;letter-spacing:.14em;color:var(--amber);font-size:12.5px;direction:ltr;white-space:nowrap}
+.tools{display:flex;gap:8px}
+.chip{background:var(--deck);border:1.5px solid var(--rail);border-radius:999px;padding:6px 11px;font-size:13px;min-height:36px;white-space:nowrap}
+.chip[aria-pressed="true"]{border-color:var(--amber);color:var(--amber)}
+
+/* home */
+.hero{position:relative;border-radius:18px;overflow:hidden;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;background:#04101a center 22%/cover no-repeat;background-image:linear-gradient(180deg,rgba(6,19,27,0) 30%,rgba(6,19,27,.92) 92%),url(hero.jpg)}
+.hero h1{font-family:var(--display);font-weight:800;font-size:30px;line-height:1.15;margin:0 0 6px;text-wrap:balance}
+.hero p{margin:0;color:var(--mute);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--deck);border:1.5px solid var(--rail);border-radius:14px;padding:10px 12px}
+.stat b{display:block;font-family:var(--display);font-size:24px;font-variant-numeric:tabular-nums;color:var(--amber);direction:ltr;text-align:start}
+.stat span{font-size:12px;color:var(--mute)}
+.go{background:var(--amber);color:#1a1204;border:0;border-radius:14px;padding:15px 18px;font-weight:700;font-size:17px;min-height:54px}
+.go.ghost{background:transparent;color:var(--amber);border:2px solid var(--amber)}
+h2{font-size:14px;font-weight:500;color:var(--mute);margin:6px 0 -6px;letter-spacing:.02em}
+.cats{display:flex;flex-direction:column;gap:10px}
+.cat{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;text-align:start;background:var(--deck);border:1.5px solid var(--rail);border-radius:14px;padding:12px 14px;min-height:68px}
+.cat .n{font-family:var(--display);font-weight:800;font-size:20px;color:var(--amber);width:34px;height:34px;border:2px solid var(--amber);border-radius:9px;display:grid;place-items:center;direction:ltr}
+.cat .t{font-weight:700;font-size:16px}
+.cat .s{font-size:12.5px;color:var(--mute);font-family:var(--latin)}
+.cat .p{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;direction:ltr}
+.meter{grid-column:1/-1;height:4px;border-radius:4px;background:var(--rail);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--good);width:0}
+.note{font-size:12.5px;color:var(--mute);margin:0}
+
+/* quiz */
+.qhead{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute);padding-top:14px}
+.qhead .back{background:none;border:0;color:var(--mute);padding:8px 0;min-height:40px}
+.track{height:5px;background:var(--rail);border-radius:5px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--amber);width:0;transition:width .3s}
+.q{direction:ltr;text-align:left;font-family:var(--display);font-weight:600;font-size:23px;line-height:1.32;margin:6px 0 2px;text-wrap:balance}
+.tag{direction:ltr;text-align:left;font-family:var(--latin);font-size:12px;letter-spacing:.16em;color:#7cbec8;text-transform:uppercase}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{direction:ltr;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;text-align:left;background:var(--deck);border:2px solid var(--rail);border-radius:14px;padding:12px;min-height:60px;font-family:var(--latin);font-weight:500;font-size:16.5px;line-height:1.3}
+.opt .l{font-family:var(--display);font-weight:800;color:var(--amber);width:36px;height:36px;border:2px solid var(--amber);border-radius:9px;display:grid;place-items:center}
+.opt .m{width:26px;height:26px;border-radius:50%;display:none;place-items:center;font-weight:700;font-size:15px}
+.opt.right{background:#0f6f4a;border-color:var(--good)}
+.opt.right .l{color:#fff;border-color:#fff}
+.opt.right .m{display:grid;background:#fff;color:#0f6f4a}
+.opt.wrong{border-color:var(--bad)}
+.opt.wrong .m{display:grid;background:var(--bad);color:#2a0704}
+.opt.dim{opacity:.5}
+.opt:disabled{cursor:default}
+.why{direction:ltr;text-align:left;border-inline-start:5px solid var(--amber);padding:4px 14px;font-family:var(--latin);display:none}
+.why.on{display:block}
+.why b{display:block;color:var(--amber);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.why span{font-size:15.5px;color:#d6e2e6}
+.timer{height:5px;background:var(--rail);border-radius:5px;overflow:hidden;display:none}
+.timer.on{display:block}
+.timer i{display:block;height:100%;background:var(--amber);width:100%}
+.row{display:flex;gap:10px}
+.row .go{flex:1}
+.say{background:var(--deck);border:2px solid var(--rail);border-radius:14px;min-width:54px;min-height:54px;font-size:14px;padding:0 12px}
+
+/* result */
+.score{font-family:var(--display);font-weight:800;font-size:64px;line-height:1;color:var(--amber);direction:ltr;text-align:start;font-variant-numeric:tabular-nums}
+.review{display:flex;flex-direction:column;gap:10px}
+.rev{direction:ltr;text-align:left;background:var(--deck);border:1.5px solid var(--rail);border-inline-start:5px solid var(--bad);border-radius:12px;padding:10px 12px;font-family:var(--latin);font-size:14.5px}
+.rev b{display:block;font-weight:600;margin-bottom:4px}
+.rev span{color:var(--good)}
+.rev em{display:block;font-style:normal;color:var(--mute);font-size:12.5px;margin-top:3px}
+/* Arabic content reads right to left; the reference line stays Latin */
+html[lang="ar"] .q,html[lang="ar"] .opt,html[lang="ar"] .why,html[lang="ar"] .rev,html[lang="ar"] .tag{direction:rtl;text-align:right}
+html[lang="ar"] .q{font-family:var(--body);font-weight:700;line-height:1.5;font-size:22px}
+html[lang="ar"] .opt,html[lang="ar"] .why,html[lang="ar"] .rev{font-family:var(--body);line-height:1.55}
+html[lang="ar"] .tag{letter-spacing:0;font-family:var(--body);font-size:13px}
+html[lang="ar"] .why b{direction:ltr;text-align:right;font-family:var(--latin)}
+.tip{background:var(--deck);border:1.5px dashed var(--amber);border-radius:14px;padding:12px 14px;font-size:14px;display:none}
+.tip.on{display:block}
+.ver{font-size:11.5px;color:#6f8790;direction:ltr;text-align:center;margin:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="bar">
+    <div class="brand">MAYOUF INFORMATION</div>
+    <div class="tools">
+      <button class="chip" id="btnVoice" aria-pressed="true"></button>
+      <button class="chip" id="btnTimer" aria-pressed="false"></button>
+      <button class="chip" id="btnLang"></button>
+    </div>
+  </div>
+
+  <section class="screen on" id="home">
+    <div class="hero"><h1 id="hTitle"></h1><p id="hSub"></p></div>
+    <div class="stats">
+      <div class="stat"><b id="stTotal">0</b><span id="lbTotal"></span></div>
+      <div class="stat"><b id="stDone">0</b><span id="lbDone"></span></div>
+      <div class="stat"><b id="stAcc">0%</b><span id="lbAcc"></span></div>
+    </div>
+    <button class="go" id="btnMix"></button>
+    <button class="go ghost" id="btnWeak"></button>
+    <h2 id="lbCats"></h2>
+    <div class="cats" id="cats"></div>
+    <button class="go ghost" id="btnInstall" style="display:none"></button>
+    <div class="tip" id="iosTip"></div>
+    <p class="note" id="note"></p>
+    <p class="ver" id="ver"></p>
+  </section>
+
+  <section class="screen" id="quiz">
+    <div class="qhead"><button class="back" id="btnBack"></button><span id="qCount" dir="ltr"></span></div>
+    <div class="track"><i id="qTrack"></i></div>
+    <div class="tag" id="qTag"></div>
+    <div class="q" id="qText"></div>
+    <div class="timer" id="timer"><i id="timerBar"></i></div>
+    <div class="opts" id="opts"></div>
+    <div class="why" id="why"><b id="whyRef"></b><span id="whyText"></span></div>
+    <div class="row"><button class="say" id="btnSay"></button><button class="go" id="btnNext" disabled></button></div>
+  </section>
+
+  <section class="screen" id="result">
+    <div style="padding-top:20px"><div class="score" id="rScore"></div><p id="rLine" style="margin:8px 0 0;font-size:18px"></p></div>
+    <div class="row"><button class="go" id="btnAgain"></button><button class="go ghost" id="btnHome"></button></div>
+    <h2 id="lbReview"></h2>
+    <div class="review" id="review"></div>
+  </section>
+</div>
+
+<script src="data/en1.js"></script>
+<script src="data/en2.js"></script>
+<script src="data/ar.js"></script>
+<script>
+const CATS = [
+  ["ships","السفن ومصطلحاتها","Ship knowledge"],
+  ["tugs","القاطرات والقطر","Tugs and towing"],
+  ["signals","الأنوار والأشكال والصفارات","Lights, shapes and sound signals"],
+  ["buoys","العوامات والأعلام","Buoyage and flags"],
+  ["equipment","الأجهزة","Bridge equipment"],
+  ["distress","الاستغاثة SOS","Distress and GMDSS"],
+  ["evacuation","الإخلاء ومعدات النجاة","Abandon ship and life-saving"],
+  ["fire","الحريق والمواد الخطرة","Fire and dangerous goods"],
+  ["duties","المهام والاتفاقيات","Duties and conventions"],
+];
+const T = {
+  ar:{title:"اختبر معلوماتك البحرية",sub:"أسئلة قصيرة بالصوت، مع الإجابة والمادة المرجعية.",total:"سؤال في البنك",done:"أجبتها صح",acc:"دقتك",mix:"اختبار سريع: 10 أسئلة من كل الأبواب",weak:"راجع أخطائي",cats:"الأبواب",note:"تقدمك يُحفظ على هذا الجهاز فقط. اضغط EN لتحويل الأسئلة والصوت إلى الإنجليزية.",back:"‹ خروج",next:"التالي",finish:"النتيجة",say:"اقرأ",again:"اختبار جديد",home:"الرئيسية",review:"الأسئلة التي أخطأت فيها",noWrong:"لا أخطاء في هذا الاختبار.",voice:"الصوت",timer:"مؤقت",lang:"EN",of:"من",line:(c,n)=>`${c} صحيحة من ${n}`,q:"سؤال",noWeak:"لا توجد أخطاء محفوظة بعد.",install:"ثبّت التطبيق على الهاتف",ios:"للتثبيت على آيفون: اضغط زر المشاركة في سفاري ثم اختر «إضافة إلى الشاشة الرئيسية».",noVoice:"لا يوجد صوت عربي على هذا الجهاز. فعّل صوتًا عربيًا من إعدادات تحويل النص إلى كلام، أو حوّل إلى EN.",ans:"الإجابة الصحيحة",letters:["أ","ب","ج","د"],spoken:["ألف","باء","جيم","دال"]},
+  en:{title:"Test your maritime knowledge",sub:"Short spoken questions, each with the answer and its reference.",total:"questions",done:"answered right",acc:"accuracy",mix:"Quick quiz: 10 questions from all chapters",weak:"Review my mistakes",cats:"Chapters",note:"Your progress is saved on this device only. Tap ع for Arabic questions and voice.",back:"‹ Exit",next:"Next",finish:"Result",say:"Read",again:"New quiz",home:"Home",review:"Questions you missed",noWrong:"No mistakes in this quiz.",voice:"Voice",timer:"Timer",lang:"ع",of:"of",line:(c,n)=>`${c} correct out of ${n}`,q:"questions",noWeak:"No saved mistakes yet.",install:"Install the app on this phone",ios:"To install on iPhone: tap the Share button in Safari, then choose “Add to Home Screen”.",noVoice:"",ans:"The answer is",letters:["A","B","C","D"],spoken:["A","B","C","D"]}
+};
+const $ = id => document.getElementById(id);
+const store = {
+  get(k,d){ try{ const v = localStorage.getItem("mq_"+k); return v===null? d : JSON.parse(v);}catch(e){return d} },
+  set(k,v){ try{ localStorage.setItem("mq_"+k, JSON.stringify(v)); }catch(e){} }
+};
+const S = { lang:store.get("lang","ar"), voice:store.get("voice",true), timer:store.get("timer",false),
+            prog:store.get("prog",{}), seen:store.get("seen",0), hit:store.get("hit",0) };
+// prog: { "cat:index": 1 (right last time) | 0 (wrong last time) }
+let run = null, tick = null;
+const ALL = []; CATS.forEach(([id])=> BANK[id].forEach((q,i)=> ALL.push({id:id+":"+i,cat:id,n:i,q})));
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]} return a };
+const t = () => T[S.lang];
+// Text of one question in the current language: [question, correct, wrong, wrong, wrong, reference, explanation]
+function tx(it){
+  const q = it.q;
+  if(S.lang !== "ar") return q;
+  const a = (typeof AR !== "undefined" && AR[it.cat]) ? AR[it.cat][it.n] : null;
+  return a ? [a[0],a[1],a[2],a[3],a[4],q[5],a[5]] : q;
+}
+const catName = id => { const c = CATS.find(c=>c[0]===id); return S.lang==="ar" ? c[1] : c[2]; };
+
+function show(id){ ["home","quiz","result"].forEach(s=> $(s).classList.toggle("on", s===id)); window.scrollTo(0,0); }
+
+function pickVoice(lang){
+  const vs = speechSynthesis.getVoices();
+  if(lang==="ar") return vs.find(v=>/^ar[-_]SA/i.test(v.lang)) || vs.find(v=>/^ar/i.test(v.lang)) || null;
+  return vs.find(v=>/^en[-_]GB/i.test(v.lang)) || vs.find(v=>/^en/i.test(v.lang)) || null;
+}
+function speak(text){
+  try{
+    if(!S.voice || !("speechSynthesis" in window)) return;
+    speechSynthesis.cancel();
+    const ar = S.lang==="ar";
+    // In Arabic, the English term kept in brackets is for the eye only
+    if(ar) text = text.replace(/\s*\([^()\u0600-\u06FF]*\)/g, "");
+    const u = new SpeechSynthesisUtterance(text); u.lang = ar ? "ar-SA" : "en-GB"; u.rate = ar ? 0.9 : 0.95;
+    const v = pickVoice(S.lang);
+    if(v) u.voice = v;
+    else if(ar && speechSynthesis.getVoices().length){ $("note").textContent = T.ar.noVoice; return; }
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function hush(){ try{ speechSynthesis.cancel(); }catch(e){} }
+
+function paintHome(){
+  const L = t();
+  document.documentElement.lang = S.lang; document.documentElement.dir = S.lang==="ar" ? "rtl" : "ltr";
+  $("hTitle").textContent = L.title; $("hSub").textContent = L.sub;
+  $("lbTotal").textContent = L.total; $("lbDone").textContent = L.done; $("lbAcc").textContent = L.acc;
+  $("btnMix").textContent = L.mix; $("btnWeak").textContent = L.weak; $("lbCats").textContent = L.cats; $("note").textContent = L.note;
+  $("btnBack").textContent = L.back; $("btnSay").textContent = L.say; $("btnAgain").textContent = L.again; $("btnHome").textContent = L.home; $("lbReview").textContent = L.review;
+  $("btnVoice").textContent = L.voice; $("btnVoice").setAttribute("aria-pressed", S.voice);
+  $("btnTimer").textContent = L.timer; $("btnTimer").setAttribute("aria-pressed", S.timer);
+  $("btnLang").textContent = L.lang;
+  $("btnInstall").textContent = L.install; $("iosTip").textContent = L.ios;
+  const right = Object.values(S.prog).filter(v=>v===1).length;
+  $("stTotal").textContent = ALL.length; $("stDone").textContent = right;
+  $("stAcc").textContent = (S.seen ? Math.round(100*S.hit/S.seen) : 0) + "%";
+  const box = $("cats"); box.textContent = "";
+  CATS.forEach(([id,ar,en],i)=>{
+    const n = BANK[id].length, ok = BANK[id].filter((_,k)=>S.prog[id+":"+k]===1).length;
+    const b = document.createElement("button"); b.className = "cat";
+    b.innerHTML = `<span class="n">${i+1}</span><span><span class="t"></span><br><span class="s"></span></span><span class="p">${ok}/${n}</span><span class="meter"><i style="width:${100*ok/n}%"></i></span>`;
+    b.querySelector(".t").textContent = S.lang==="ar" ? ar : en;
+    b.querySelector(".s").textContent = S.lang==="ar" ? en : n+" "+L.q;
+    b.onclick = ()=>{
+      // unanswered and wrong ones first, so every question in the chapter gets its turn
+      const pool = shuffle(ALL.filter(x=>x.cat===id));
+      pool.sort((a,b)=> (S.prog[a.id]===1) - (S.prog[b.id]===1));
+      start(pool.slice(0,12));
+    };
+    box.appendChild(b);
+  });
+}
+
+function start(items, label){
+  if(!items.length) return;
+  run = { items, i:0, right:0, wrong:[], label };
+  show("quiz"); ask();
+}
+
+function ask(){
+  run.answered = false; run.picked = null;
+  run.order = shuffle([1,2,3,4]);
+  paintQ();
+  readQuestion();
+  clearInterval(tick); $("timer").classList.toggle("on", S.timer);
+  if(S.timer){
+    const total = 20000, t0 = Date.now(); $("timerBar").style.width = "100%";
+    tick = setInterval(()=>{ const left = 1 - (Date.now()-t0)/total; $("timerBar").style.width = Math.max(0,left*100)+"%"; if(left<=0){ clearInterval(tick); answer(0); } }, 100);
+  }
+}
+// Draws the current question in the current language; safe to call again after a language switch
+function paintQ(){
+  const it = run.items[run.i], q = tx(it), L = t();
+  $("qCount").textContent = (run.i+1)+" / "+run.items.length;
+  $("qTrack").style.width = (100*run.i/run.items.length)+"%";
+  $("qTag").textContent = catName(it.cat);
+  $("qText").textContent = q[0];
+  $("why").classList.toggle("on", run.answered);
+  $("btnNext").disabled = !run.answered;
+  $("btnNext").textContent = run.i===run.items.length-1 ? L.finish : L.next;
+  const box = $("opts"); box.textContent = "";
+  run.order.forEach((k,n)=>{
+    const b = document.createElement("button"); b.className = "opt"; b.dataset.k = k;
+    b.innerHTML = `<span class="l">${L.letters[n]}</span><span class="x"></span><span class="m"></span>`;
+    b.querySelector(".x").textContent = q[k];
+    b.onclick = ()=> answer(k);
+    box.appendChild(b);
+  });
+  if(run.answered) mark();
+}
+function mark(){
+  const q = tx(run.items[run.i]), k = run.picked;
+  document.querySelectorAll(".opt").forEach(b=>{
+    const bk = +b.dataset.k; b.disabled = true;
+    if(bk===1){ b.classList.add("right"); b.querySelector(".m").textContent = "✓"; }
+    else if(bk===k){ b.classList.add("wrong"); b.querySelector(".m").textContent = "✕"; }
+    else b.classList.add("dim");
+  });
+  $("whyRef").textContent = q[5]; $("whyText").textContent = q[6]; $("why").classList.add("on");
+  $("btnNext").disabled = false;
+}
+function readQuestion(){
+  const q = tx(run.items[run.i]), L = t();
+  speak(q[0] + " " + run.order.map((k,n)=> L.spoken[n] + ": " + q[k] + ".").join(" "));
+}
+
+function answer(k){
+  if(run.answered) return; run.answered = true; clearInterval(tick);
+  const it = run.items[run.i], q = tx(it), ok = k===1, L = t();
+  run.picked = k; mark();
+  S.seen++; if(ok){ S.hit++; run.right++; } else run.wrong.push(it);
+  S.prog[it.id] = ok ? 1 : 0;
+  store.set("prog",S.prog); store.set("seen",S.seen); store.set("hit",S.hit);
+  const letter = L.spoken[run.order.indexOf(1)];
+  speak(L.ans + " " + letter + ". " + q[1] + ". " + q[6]);
+}
+
+function next(){
+  hush();
+  if(run.i < run.items.length-1){ run.i++; ask(); window.scrollTo(0,0); return; }
+  const L = t();
+  $("rScore").textContent = run.right+" / "+run.items.length;
+  $("rLine").textContent = L.line(run.right, run.items.length);
+  const box = $("review"); box.textContent = "";
+  $("lbReview").textContent = run.wrong.length ? L.review : L.noWrong;
+  run.wrong.forEach(it=>{
+    const d = document.createElement("div"); d.className = "rev";
+    const q = tx(it);
+    const b = document.createElement("b"); b.textContent = q[0];
+    const s = document.createElement("span"); s.textContent = q[1];
+    const e = document.createElement("em"); e.textContent = q[6];
+    d.append(b,s,e); box.appendChild(d);
+  });
+  show("result");
+}
+
+$("btnMix").onclick = ()=> start(shuffle(ALL).slice(0,10));
+$("btnWeak").onclick = ()=>{
+  const weak = ALL.filter(x=>S.prog[x.id]===0);
+  if(!weak.length){ $("note").textContent = t().noWeak; return; }
+  start(shuffle(weak).slice(0,15));
+};
+$("btnNext").onclick = next;
+$("btnSay").onclick = ()=>{ const was = S.voice; S.voice = true; readQuestion(); S.voice = was; };
+$("btnBack").onclick = ()=>{ hush(); clearInterval(tick); paintHome(); show("home"); };
+$("btnAgain").onclick = ()=> start(shuffle(ALL).slice(0,10));
+$("btnHome").onclick = ()=>{ paintHome(); show("home"); };
+$("btnVoice").onclick = ()=>{ S.voice = !S.voice; store.set("voice",S.voice); if(!S.voice) hush(); paintHome(); };
+$("btnTimer").onclick = ()=>{ S.timer = !S.timer; store.set("timer",S.timer); paintHome(); };
+$("btnLang").onclick = ()=>{
+  S.lang = S.lang==="ar" ? "en" : "ar"; store.set("lang",S.lang); hush(); paintHome();
+  if($("quiz").classList.contains("on")) paintQ();
+};
+// Android back button / swipe back leaves the quiz instead of closing the app
+window.__back = ()=>{ if($("home").classList.contains("on")) return false; $("btnBack").onclick(); return true; };
+
+// Install: Android offers a prompt; iPhone needs the Share menu
+const VERSION = "__VERSION__";
+$("ver").textContent = "Mayouf Information · v" + VERSION;
+let deferred = null;
+const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+addEventListener("beforeinstallprompt", e=>{ e.preventDefault(); deferred = e; if(!standalone) $("btnInstall").style.display = ""; });
+$("btnInstall").onclick = async ()=>{ if(!deferred) return; deferred.prompt(); try{ await deferred.userChoice; }catch(e){} deferred = null; $("btnInstall").style.display = "none"; };
+addEventListener("appinstalled", ()=>{ $("btnInstall").style.display = "none"; });
+if(!standalone && /iphone|ipad|ipod/i.test(navigator.userAgent)) $("iosTip").classList.add("on");
+
+// Offline copy that always prefers the newest files when online
+if("serviceWorker" in navigator && location.protocol === "https:"){
+  navigator.serviceWorker.register("sw.js").then(r=>{ r.update(); }).catch(()=>{});
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", ()=>{ if(reloaded || !$("home").classList.contains("on")) return; reloaded = true; location.reload(); });
+}
+try{ if("speechSynthesis" in window) speechSynthesis.getVoices(); }catch(e){}
+paintHome();
+</script>
+</body>
+</html>
