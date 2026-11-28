@@ -37,9 +37,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offs
 
 /* top bar */
 .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 16px 10px;border-bottom:2px solid var(--amber);margin:0 16px}
-.brand{font-family:var(--latin);font-weight:600;letter-spacing:.14em;color:var(--amber);font-size:12.5px;direction:ltr;white-space:nowrap}
-.tools{display:flex;gap:8px}
-.chip{background:var(--deck);border:1.5px solid var(--rail);border-radius:999px;padding:6px 11px;font-size:13px;min-height:36px;white-space:nowrap}
+.brand{font-family:var(--latin);font-weight:600;letter-spacing:0;overflow:hidden;text-overflow:ellipsis;min-width:0;color:var(--amber);font-size:10.5px;direction:ltr;white-space:nowrap}
+.tools{display:flex;gap:6px}
+.chip.spin{animation:spin .8s linear infinite;border-color:var(--amber);color:var(--amber)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chip{background:var(--deck);border:1.5px solid var(--rail);border-radius:999px;padding:6px 9px;font-size:13px;min-height:36px;white-space:nowrap}
 .chip[aria-pressed="true"]{border-color:var(--amber);color:var(--amber)}
 
 /* home */
@@ -119,6 +121,7 @@ html[lang="ar"] .why b{direction:ltr;text-align:right;font-family:var(--latin)}
       <button class="chip" id="btnVoice" aria-pressed="true"></button>
       <button class="chip" id="btnTimer" aria-pressed="false"></button>
       <button class="chip" id="btnLang"></button>
+      <button class="chip" id="btnRefresh" style="padding:6px 10px;font-size:17px;line-height:1">⟳</button>
     </div>
   </div>
 
@@ -177,8 +180,8 @@ const CATS = [
   ["pollution","منع التلوث MARPOL","Pollution prevention (MARPOL)"],
 ];
 const T = {
-  ar:{title:"اختبر معلوماتك البحرية",sub:"أسئلة قصيرة بالصوت، مع الإجابة والمادة المرجعية.",total:"سؤال في البنك",done:"أجبتها صح",acc:"دقتك",mix:"اختبار سريع: 10 أسئلة من كل الأبواب",weak:"راجع أخطائي",cats:"الأبواب",note:"تقدمك يُحفظ على هذا الجهاز فقط. اضغط EN لتحويل الأسئلة والصوت إلى الإنجليزية.",back:"‹ خروج",next:"التالي",finish:"النتيجة",say:"اقرأ",again:"اختبار جديد",home:"الرئيسية",review:"الأسئلة التي أخطأت فيها",noWrong:"لا أخطاء في هذا الاختبار.",voice:"الصوت",timer:"مؤقت",lang:"EN",of:"من",line:(c,n)=>`${c} صحيحة من ${n}`,q:"سؤال",noWeak:"لا توجد أخطاء محفوظة بعد.",install:"ثبّت التطبيق على الهاتف",ios:"للتثبيت على آيفون: اضغط زر المشاركة في سفاري ثم اختر «إضافة إلى الشاشة الرئيسية».",noVoice:"لا يوجد صوت عربي على هذا الهاتف. أندرويد: الإعدادات ← تحويل النص إلى كلام ← محرك Google ← تثبيت بيانات الصوت ← العربية. آيفون: الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات ← العربية.",ans:"الإجابة الصحيحة",letters:["أ","ب","ج","د"],spoken:["ألف","باء","جيم","دال"]},
-  en:{title:"Test your maritime knowledge",sub:"Short spoken questions, each with the answer and its reference.",total:"questions",done:"answered right",acc:"accuracy",mix:"Quick quiz: 10 questions from all chapters",weak:"Review my mistakes",cats:"Chapters",note:"Your progress is saved on this device only. Tap ع for Arabic questions and voice.",back:"‹ Exit",next:"Next",finish:"Result",say:"Read",again:"New quiz",home:"Home",review:"Questions you missed",noWrong:"No mistakes in this quiz.",voice:"Voice",timer:"Timer",lang:"ع",of:"of",line:(c,n)=>`${c} correct out of ${n}`,q:"questions",noWeak:"No saved mistakes yet.",install:"Install the app on this phone",ios:"To install on iPhone: tap the Share button in Safari, then choose “Add to Home Screen”.",noVoice:"",ans:"The answer is",letters:["A","B","C","D"],spoken:["A","B","C","D"]}
+  ar:{title:"اختبر معلوماتك البحرية",sub:"أسئلة قصيرة بالصوت، مع الإجابة والمادة المرجعية.",total:"سؤال في البنك",done:"أجبتها صح",acc:"دقتك",mix:"اختبار سريع: 10 أسئلة من كل الأبواب",weak:"راجع أخطائي",cats:"الأبواب",note:"تقدمك يُحفظ على هذا الجهاز فقط. اضغط EN لتحويل الأسئلة والصوت إلى الإنجليزية.",back:"‹ خروج",next:"التالي",finish:"النتيجة",say:"اقرأ",again:"اختبار جديد",home:"الرئيسية",review:"الأسئلة التي أخطأت فيها",noWrong:"لا أخطاء في هذا الاختبار.",voice:"الصوت",timer:"مؤقت",lang:"EN",of:"من",line:(c,n)=>`${c} صحيحة من ${n}`,q:"سؤال",noWeak:"لا توجد أخطاء محفوظة بعد.",refresh:"تحديث البرنامج",offline:"تعذر الاتصال بالموقع. تأكد من الإنترنت ثم اضغط زر التحديث مرة ثانية.",install:"ثبّت التطبيق على الهاتف",ios:"للتثبيت على آيفون: اضغط زر المشاركة في سفاري ثم اختر «إضافة إلى الشاشة الرئيسية».",noVoice:"لا يوجد صوت عربي على هذا الهاتف. أندرويد: الإعدادات ← تحويل النص إلى كلام ← محرك Google ← تثبيت بيانات الصوت ← العربية. آيفون: الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات ← العربية.",ans:"الإجابة الصحيحة",letters:["أ","ب","ج","د"],spoken:["ألف","باء","جيم","دال"]},
+  en:{title:"Test your maritime knowledge",sub:"Short spoken questions, each with the answer and its reference.",total:"questions",done:"answered right",acc:"accuracy",mix:"Quick quiz: 10 questions from all chapters",weak:"Review my mistakes",cats:"Chapters",note:"Your progress is saved on this device only. Tap ع for Arabic questions and voice.",back:"‹ Exit",next:"Next",finish:"Result",say:"Read",again:"New quiz",home:"Home",review:"Questions you missed",noWrong:"No mistakes in this quiz.",voice:"Voice",timer:"Timer",lang:"ع",of:"of",line:(c,n)=>`${c} correct out of ${n}`,q:"questions",noWeak:"No saved mistakes yet.",refresh:"Refresh the app",offline:"Could not reach the site. Check the internet connection and press refresh again.",install:"Install the app on this phone",ios:"To install on iPhone: tap the Share button in Safari, then choose “Add to Home Screen”.",noVoice:"",ans:"The answer is",letters:["A","B","C","D"],spoken:["A","B","C","D"]}
 };
 const $ = id => document.getElementById(id);
 const store = {
@@ -260,7 +263,7 @@ function paintHome(){
   $("btnBack").textContent = L.back; $("btnSay").textContent = L.say; $("btnAgain").textContent = L.again; $("btnHome").textContent = L.home; $("lbReview").textContent = L.review;
   $("btnVoice").textContent = L.voice; $("btnVoice").setAttribute("aria-pressed", S.voice);
   $("btnTimer").textContent = L.timer; $("btnTimer").setAttribute("aria-pressed", S.timer);
-  $("btnLang").textContent = L.lang;
+  $("btnLang").textContent = L.lang; $("btnRefresh").setAttribute("aria-label", L.refresh); $("btnRefresh").title = L.refresh;
   $("btnInstall").textContent = L.install; $("iosTip").textContent = L.ios;
   const right = Object.values(S.prog).filter(v=>v===1).length;
   $("stTotal").textContent = ALL.length; $("stDone").textContent = right;
@@ -398,7 +401,7 @@ $("btnLang").onclick = ()=>{
 window.__back = ()=>{ if($("home").classList.contains("on")) return false; $("btnBack").onclick(); return true; };
 
 // Install: Android offers a prompt; iPhone needs the Share menu
-const VERSION = "2.2.1";
+const VERSION = "2.2.2";
 $("ver").textContent = "Mayouf Information · v" + VERSION;
 // A phone keeps an installed app alive in the background, so reopening it does not reload the page.
 // Ask the site for its version whenever the app comes back to the front, and reload when it is newer.
@@ -406,7 +409,7 @@ let updateWaiting = false;
 async function checkUpdate(force){
   try{
     const v = (await (await fetch("version.json?" + Date.now(), {cache:"no-store"})).json()).v;
-    if(!v || v === VERSION) return;
+    if(!force && (!v || v === VERSION)) return;
     if(!force && !$("home").classList.contains("on")){ updateWaiting = true; return; }
     // never reload twice for the same version, in case the site is still serving the old page
     let tried = ""; try{ tried = sessionStorage.getItem("mq_upd") || ""; }catch(e){}
@@ -414,12 +417,20 @@ async function checkUpdate(force){
     try{ sessionStorage.setItem("mq_upd", v); }catch(e){}
     try{ const reg = await navigator.serviceWorker.getRegistration(); if(reg) await reg.update(); }catch(e){}
     try{ const ks = await caches.keys(); await Promise.all(ks.map(k=>caches.delete(k))); }catch(e){}
-    location.reload();
+    location.reload(); return true;
   }catch(e){}
+  return false;
 }
 document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState === "visible") checkUpdate(false); });
 addEventListener("pageshow", ()=> checkUpdate(false));
 $("ver").onclick = ()=> checkUpdate(true);
+// Refresh button: fetch everything again from the site, whatever version is running
+$("btnRefresh").onclick = async ()=>{
+  const b = $("btnRefresh"); b.classList.add("spin"); hush();
+  if(await checkUpdate(true)) return;
+  // only reached when the site could not be contacted
+  b.classList.remove("spin"); $("note").textContent = t().offline;
+};
 $("ver").style.cursor = "pointer"; $("ver").style.padding = "10px 0";
 let deferred = null;
 const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
