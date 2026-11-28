@@ -401,7 +401,7 @@ $("btnLang").onclick = ()=>{
 window.__back = ()=>{ if($("home").classList.contains("on")) return false; $("btnBack").onclick(); return true; };
 
 // Install: Android offers a prompt; iPhone needs the Share menu
-const VERSION = "2.2.2";
+const VERSION = "2.2.3";
 $("ver").textContent = "Mayouf Information · v" + VERSION;
 // A phone keeps an installed app alive in the background, so reopening it does not reload the page.
 // Ask the site for its version whenever the app comes back to the front, and reload when it is newer.
@@ -423,6 +423,9 @@ async function checkUpdate(force){
 }
 document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState === "visible") checkUpdate(false); });
 addEventListener("pageshow", ()=> checkUpdate(false));
+addEventListener("focus", ()=> checkUpdate(false));
+// and every few minutes while the app stays open
+setInterval(()=>{ if(document.visibilityState === "visible") checkUpdate(false); }, 3*60*1000);
 $("ver").onclick = ()=> checkUpdate(true);
 // Refresh button: fetch everything again from the site, whatever version is running
 $("btnRefresh").onclick = async ()=>{

@@ -423,6 +423,9 @@ async function checkUpdate(force){
 }
 document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState === "visible") checkUpdate(false); });
 addEventListener("pageshow", ()=> checkUpdate(false));
+addEventListener("focus", ()=> checkUpdate(false));
+// and every few minutes while the app stays open
+setInterval(()=>{ if(document.visibilityState === "visible") checkUpdate(false); }, 3*60*1000);
 $("ver").onclick = ()=> checkUpdate(true);
 // Refresh button: fetch everything again from the site, whatever version is running
 $("btnRefresh").onclick = async ()=>{
