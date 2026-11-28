@@ -16,6 +16,8 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # always the newest files, even when this run waited in the queue
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -29,6 +31,6 @@ jobs:
           git add -A voice
           git diff --cached --quiet && exit 0
           git commit -q -m "Arabic voice clips"
-          git pull -q --rebase origin main
+          git pull -q --rebase -X theirs origin main   # on a clash keep the clips recorded in this run
           git push -q origin HEAD:main
           git push -q origin HEAD:gh-pages
