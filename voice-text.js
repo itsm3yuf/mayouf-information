@@ -1,7 +1,11 @@
 // Shared by the app and by scripts/voice-list.js: both must turn a sentence into the same clip name.
 (function (g) {
-  // The English term kept in brackets after an Arabic word is for the eye only, so it is not spoken.
-  function clean(s) { return String(s).replace(/\s*\([^()؀-ۿ]*\)/g, "").replace(/\s+/g, " ").trim(); }
+  // An English term in brackets after an Arabic word is read aloud too: "الميسرة (Port)" is spoken "الميسرة Port".
+  // Brackets that hold no letters, such as "(2)", only repeat a number for the eye and are not spoken.
+  function clean(s) {
+    return String(s).replace(/\s*\(([^()\u0600-\u06FF]*)\)/g, function (m, inner) { return /[A-Za-z]/.test(inner) ? " " + inner + " " : ""; })
+      .replace(/\s+([،.؟:])/g, "$1").replace(/\s+/g, " ").trim();
+  }
   // cyrb53: a small, fast 53-bit string hash. Good enough to name a few thousand clips without clashes.
   function key(s) {
     let h1 = 0xdeadbeef, h2 = 0x41c6ce57;

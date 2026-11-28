@@ -253,7 +253,7 @@ function speak(text, done){
     }
     const ar = S.lang==="ar";
     // In Arabic, the English term kept in brackets is for the eye only
-    if(ar) text = text.replace(/\s*\([^()\u0600-\u06FF]*\)/g, "");
+    if(ar) text = VoiceText.clean(text);
     const u = new SpeechSynthesisUtterance(text); u.lang = ar ? "ar-SA" : "en-GB"; u.rate = ar ? 0.9 : 0.95;
     const v = pickVoice(S.lang);
     if(v){ u.voice = v; u.lang = v.lang.replace("_","-"); }

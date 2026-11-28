@@ -403,13 +403,6 @@
   "q": "What is the rear part of a ship called"
  },
  {
-  "name": "bilgekeel.jpg",
-  "src": "Bilge keeled Konsort.JPG",
-  "credit": "Nosyard, CC BY-SA 3.0",
-  "cat": "ships",
-  "q": "purpose of bilge keels"
- },
- {
   "name": "hawse.jpg",
   "src": "Mayan Queen IV anchor hawse pipe Tallinn 26 May 2013.JPG",
   "credit": "Pjotr Mahhonin, CC BY-SA 3.0",
@@ -485,12 +478,5 @@
   "credit": "Tyne & Wear Archives, no known restrictions",
   "cat": "ships",
   "q": "What is the quarter of a ship"
- },
- {
-  "name": "airdraft.jpg",
-  "src": "The Dutch Ship Djambi, passing under the Sydney Harbour Bridge, 1932.jpg",
-  "credit": "Tyrrell Collection, CC0",
-  "cat": "ships",
-  "q": "height from the waterline to the highest point"
  }
 ]
