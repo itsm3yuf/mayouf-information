@@ -25,7 +25,10 @@ SAY_EN = {"SEELONCE": "see lonce", "FEENEE": "fee nee", "SECURITE": "say cure e 
           "BNWAS": "B N W A S", "LRIT": "L R I T", "SSAS": "S S A S", "VDR": "V D R", "ARPA": "arpa", "RCC": "R C C", "OSC": "O S C",
           "DPA": "D P A", "SSO": "S S O", "VOC": "V O C", "IOPP": "I O P P", "SEEMP": "seemp", "EEBD": "E E B D", "TPA": "T P A",
           "WNA": "W N A", "ENC": "E N C", "VRM": "V R M", "EBL": "E B L", "GM": "G M", "NT": "N T", "CO2": "C O 2", "H2S": "H 2 S",
-          "EmS": "E M S", "MFAG": "M F A G", "WGS": "W G S", "OSGB": "O S G B", "ED": "E D"}
+          "EmS": "E M S", "MFAG": "M F A G", "WGS": "W G S", "OSGB": "O S G B", "ED": "E D", "LOA": "L O A", "LBP": "L B P", "TPC": "T P C", "FWA": "F W A", "CPP": "C P P", "TEU": "T E U",
+          "LNG": "L N G", "CSO": "C S O", "PFSO": "P F S O", "MSC": "M S C", "MEPC": "M E P C", "SEA": "S E A", "TF": "T F",
+          "LFl": "L F L", "Oc": "O C", "Fl": "F L", "DOC": "D O C", "SMC": "S M C", "PSC": "P S C", "MLC": "M L C", "BWM": "B W M",
+          "LSA": "L S A", "FFA": "F F A", "SART": "sart", "NAVTEX": "nav tex", "COLREG": "col reg", "SOPEP": "so pep", "ISGOTT": "is got"}
 
 def has_latin(text): return re.search(r"[A-Za-z]", text) is not None
 
