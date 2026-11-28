@@ -389,6 +389,54 @@
   "width": 420
  },
  {
+  "name": "flag-e.png",
+  "src": "ICS Echo.svg",
+  "credit": "Wikimedia Commons, public domain",
+  "width": 420
+ },
+ {
+  "name": "flag-f.png",
+  "src": "ICS Foxtrot.svg",
+  "credit": "Wikimedia Commons, public domain",
+  "width": 420
+ },
+ {
+  "name": "flag-i.png",
+  "src": "ICS India.svg",
+  "credit": "Wikimedia Commons, public domain",
+  "width": 420
+ },
+ {
+  "name": "flag-k.png",
+  "src": "ICS Kilo.svg",
+  "credit": "Wikimedia Commons, public domain",
+  "width": 420
+ },
+ {
+  "name": "flag-m.png",
+  "src": "ICS Mike.svg",
+  "credit": "Wikimedia Commons, public domain",
+  "width": 420
+ },
+ {
+  "name": "flag-s.png",
+  "src": "ICS Sierra.svg",
+  "credit": "Wikimedia Commons, public domain",
+  "width": 420
+ },
+ {
+  "name": "flag-t.png",
+  "src": "ICS Tango.svg",
+  "credit": "Wikimedia Commons, public domain",
+  "width": 420
+ },
+ {
+  "name": "flag-x.png",
+  "src": "ICS X-ray.svg",
+  "credit": "Wikimedia Commons, public domain",
+  "width": 420
+ },
+ {
   "name": "bow.jpg",
   "src": "Bow of MS Stena Danica crossing Kattegat.jpg",
   "credit": "W.carter, CC0",
