@@ -47,7 +47,7 @@ for lx, ly, col in lights:
     dl.ellipse([lx - 2, ly - 2, lx + 2, ly + 2], fill=col)
 a = np.asarray(im.convert("RGB")).astype(np.float32)
 a += np.random.normal(0, 2.2, a.shape)
-Image.fromarray(a.clip(0, 255).astype(np.uint8)).save(os.path.join(ROOT, "hero.jpg"), quality=84)
+# The home picture is now the owner's own photo (hero.jpg); this drawing is no longer written over it.
 
 # ---------- icon: ship's wheel ring with the letter M ----------
 def icon(S, scale, rounded):

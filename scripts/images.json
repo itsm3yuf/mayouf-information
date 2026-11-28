@@ -1,98 +1,325 @@
 [
  {
-  "name": "ship.jpg",
-  "src": "Container ship Reecon Whale on Black Sea near Constanța Romania.jpg",
-  "credit": "HopsonRoad, CC BY-SA 4.0"
- },
- {
   "name": "tug.jpg",
   "src": "Christos LI towing Thanos Akandia Harbour Port of Rhodes 22 August 2023.jpg",
-  "credit": "Pjotr Mahhonin, CC BY-SA 4.0"
+  "credit": "Pjotr Mahhonin, CC BY-SA 4.0",
+  "cat": "tugs",
+  "q": "How is the length of a tow measured"
  },
  {
   "name": "anchor.jpg",
   "src": "ARTHUR B. HOMER Windlass & Anchor Chain.jpg",
-  "credit": "Gary Todd, CC0"
+  "credit": "Gary Todd, CC0",
+  "cat": "ships",
+  "q": "Which deck machine is used to heave up the anchor"
  },
  {
   "name": "mooring.jpg",
   "src": "Mooring bollard 18 Pier 25 Port of Tallinn 15 July 2023.jpg",
-  "credit": "Pjotr Mahhonin, CC BY-SA 4.0"
- },
- {
-  "name": "bridge.jpg",
-  "src": "Conti Peridot bridge.jpg",
-  "credit": "NTSB, public domain"
+  "credit": "Pjotr Mahhonin, CC BY-SA 4.0",
+  "cat": "ships",
+  "q": "What are bitts"
  },
  {
   "name": "radar.jpg",
   "src": "Navigation system on a merchant ship 2.jpg",
-  "credit": "Hervé Cozanet, CC BY-SA 3.0"
+  "credit": "Hervé Cozanet, CC BY-SA 3.0",
+  "cat": "equipment",
+  "q": "What does ARPA stand for"
  },
  {
   "name": "immersion.jpg",
   "src": "Survival suit mg 6521.jpg",
-  "credit": "Rama, CC BY-SA 2.0 FR"
- },
- {
-  "name": "firedrill.jpg",
-  "src": "USS Bulkeley (DDG 84) Shipboard Firefighting Drill (8310834).jpg",
-  "credit": "U.S. Navy, public domain"
+  "credit": "Rama, CC BY-SA 2.0 FR",
+  "cat": "evacuation",
+  "q": "put on an immersion suit without help"
  },
  {
   "name": "extinguisher.jpg",
   "src": "Water and Carbon Dioxide fire extinguishers (27160694827).jpg",
-  "credit": "Eric Fischer, CC BY 2.0"
+  "credit": "Eric Fischer, CC BY 2.0",
+  "cat": "fire",
+  "q": "best choice for live electrical equipment"
  },
  {
   "name": "epirb.jpg",
   "src": "EPIRB (3).jpg",
-  "credit": "Marwan Mohamad, CC BY-SA 4.0"
+  "credit": "Marwan Mohamad, CC BY-SA 4.0",
+  "cat": "equipment",
+  "q": "satellite EPIRB transmit"
  },
  {
   "name": "lateral.jpg",
   "src": "Red lateral buoy (418164438).jpg",
-  "credit": "yimmy149, CC BY 2.0"
+  "credit": "yimmy149, CC BY 2.0",
+  "cat": "buoys",
+  "q": "port-hand lateral mark look like"
  },
  {
   "name": "cardinal.jpg",
   "src": "South Cardinal light and whistle buoy off of South Racheal Island.jpg",
-  "credit": "Extemporalist, CC0"
+  "credit": "Extemporalist, CC0",
+  "cat": "buoys",
+  "q": "topmark does a south cardinal mark carry"
  },
  {
   "name": "oil.jpg",
   "src": "Oil Spill in Mauritius.jpg",
-  "credit": "European Union, Copernicus Sentinel-2"
+  "credit": "European Union, Copernicus Sentinel-2",
+  "cat": "duties",
+  "q": "What is the SOPEP"
  },
  {
   "name": "tanker.jpg",
   "src": "Tanker Sten Suomi at a fuel depot in Stockholm.jpg",
-  "credit": "Frank Schulenburg, CC BY-SA 4.0"
+  "credit": "Frank Schulenburg, CC BY-SA 4.0",
+  "cat": "ships",
+  "q": "what is a Type A ship"
  },
  {
   "name": "drydock.jpg",
   "src": "Ship in the dry dock at Falmouth by Kernow Skies.jpg",
-  "credit": "Kernow Skies, CC BY-SA 3.0"
+  "credit": "Kernow Skies, CC BY-SA 3.0",
+  "cat": "ships",
+  "q": "During dry-docking"
  },
  {
   "name": "loadline.jpg",
   "src": "Plimsoll mark.jpg",
-  "credit": "Niels Johannes, CC BY-SA 4.0"
+  "credit": "Niels Johannes, CC BY-SA 4.0",
+  "cat": "ships",
+  "q": "What does the load line"
  },
  {
   "name": "vhf.jpg",
   "src": "Mid 1980s Icom IC M55 VHF marine radio transceiver Icom Incorporated made in Japan view 1.jpg",
-  "credit": "R. Henrik Nilsson, CC BY 4.0"
+  "credit": "R. Henrik Nilsson, CC BY 4.0",
+  "cat": "distress",
+  "q": "Which VHF channel is used for distress, safety and calling"
  },
  {
   "name": "bulk.jpg",
   "src": "Bulk carrier Crimson Princess and ship loader at Kwinana Bulk Jetty, July 2021 02.jpg",
-  "credit": "Calistemon, CC BY-SA 4.0"
+  "credit": "Calistemon, CC BY-SA 4.0",
+  "cat": "ships",
+  "q": "low angle of repose"
  },
  {
   "name": "imo.jpg",
   "src": "International Maritime Organization (IMO) Headquarters - 7.jpg",
-  "credit": "IMO, CC BY 2.0"
+  "credit": "IMO, CC BY 2.0",
+  "cat": "duties",
+  "q": "headquarters of the International Maritime Organization"
+ },
+ {
+  "name": "firedrill.jpg",
+  "src": "USS Bulkeley (DDG 84) Shipboard Firefighting Drill (8310834).jpg",
+  "credit": "U.S. Navy, public domain",
+  "cat": "evacuation",
+  "q": "take part in an abandon ship drill and a fire drill"
+ },
+ {
+  "name": "lifeboat.jpg",
+  "src": "Enclosed lifeboat.jpg",
+  "credit": "Hervé Cozanet, CC BY-SA 3.0",
+  "cat": "evacuation",
+  "q": "How often must each lifeboat be launched"
+ },
+ {
+  "name": "freefall.jpg",
+  "src": "Free fall lifeboat launch 5.jpg",
+  "credit": "Hervé Cozanet, CC BY-SA 3.0",
+  "cat": "evacuation",
+  "q": "How often must a free-fall lifeboat be launched"
+ },
+ {
+  "name": "lifebuoy.jpg",
+  "src": "Lifebuoy for MS Granita.jpg",
+  "credit": "Eskil Malmberg, CC BY-SA 4.0",
+  "cat": "evacuation",
+  "q": "What must be marked on every lifebuoy"
+ },
+ {
+  "name": "pilotladder.jpg",
+  "src": "Harbour pilot boarding.jpg",
+  "credit": "Danny Cornelissen",
+  "cat": "duties",
+  "q": "spacing between the steps of a pilot ladder"
+ },
+ {
+  "name": "bulb.jpg",
+  "src": "Bulbous bow container feeder.jpg",
+  "credit": "Niels Johannes, CC BY-SA 4.0",
+  "cat": "ships",
+  "q": "main purpose of a bulbous bow"
+ },
+ {
+  "name": "propeller.jpg",
+  "src": "Propeller and rudder Gerd Knutsen.jpg",
+  "credit": "Hervé Cozanet, CC BY-SA 3.0",
+  "cat": "ships",
+  "q": "single right-handed propeller"
+ },
+ {
+  "name": "gyro.jpg",
+  "src": "US Navy 070716-N-2510R-002 Lt. Cmdr. George Brickhouse looks through a bearing circle to check his true bearing with a gyrocompass repeater at the Marine Safety International ship-handling complex.jpg",
+  "credit": "U.S. Navy, public domain",
+  "cat": "equipment",
+  "q": "To which north does a gyro compass point"
+ },
+ {
+  "name": "magcompass.jpg",
+  "src": "Ship Binnacle.jpg",
+  "credit": "Worldwidewebb77, CC BY 4.0",
+  "cat": "equipment",
+  "q": "What is compass deviation"
+ },
+ {
+  "name": "sextant.jpg",
+  "src": "Sextant von Alexander von Humboldt.jpg",
+  "credit": "Burkhard Mücke, CC BY-SA 4.0",
+  "cat": "equipment",
+  "q": "What does a sextant measure"
+ },
+ {
+  "name": "anemometer.jpg",
+  "src": "US Navy 061210-N-8547M-001 Aerographer's Mate 3rd Class Akin Akinjoila uses an anemometer to check wind conditions aboard amphibious assault ship USS Saipan (LHA 2).jpg",
+  "credit": "U.S. Navy, public domain",
+  "cat": "equipment",
+  "q": "Which instrument measures wind speed"
+ },
+ {
+  "name": "barograph.jpg",
+  "src": "Barograph (France, 1930).jpg",
+  "credit": "Votpuske, CC BY 4.0",
+  "cat": "equipment",
+  "q": "What does a barograph do"
+ },
+ {
+  "name": "navtex.jpg",
+  "src": "NASA-Marine-NAVTEX-RX.jpg",
+  "credit": "K. Krallis, CC BY-SA 3.0",
+  "cat": "equipment",
+  "q": "What information does NAVTEX provide"
+ },
+ {
+  "name": "scba.jpg",
+  "src": "Firefighter Breathing Apparatus (9459177482).jpg",
+  "credit": "NIST, public domain",
+  "cat": "fire",
+  "q": "cylinder of a fire-fighter's breathing apparatus hold"
+ },
+ {
+  "name": "fireblanket.jpg",
+  "src": "Fire-blanket-on-display.jpg",
+  "credit": "JonathanLamb, public domain",
+  "cat": "fire",
+  "q": "What is a fire blanket mainly used for"
+ },
+ {
+  "name": "smokedet.jpg",
+  "src": "Smoke detector on the stretch ceiling (02).jpg",
+  "credit": "Georg Pik, CC0",
+  "cat": "fire",
+  "q": "earliest warning of a smouldering fire"
+ },
+ {
+  "name": "sprinkler.jpg",
+  "src": "Fire Sprinkler Head with Red Fluid (55563049651).jpg",
+  "credit": "Tony Webster, CC BY-SA 4.0",
+  "cat": "fire",
+  "q": "sprinkler heads in accommodation"
+ },
+ {
+  "name": "voith.jpg",
+  "src": "Voith Schneider propeller on Woolwich Ferry.JPG",
+  "credit": "Chris McKenna, CC BY-SA 4.0",
+  "cat": "tugs",
+  "q": "What kind of propulsion is a Voith Schneider"
+ },
+ {
+  "name": "greenbuoy.jpg",
+  "src": "Buoy - Lateral mark - green - starboard - Eemhaven - Nieuwe Maas - wide.jpg",
+  "credit": "AgainErick, CC BY-SA 4.0",
+  "cat": "buoys",
+  "q": "starboard-hand lateral mark look like"
+ },
+ {
+  "name": "safewater.jpg",
+  "src": "Firth of Clyde - Skelmorlie Bank safe water mark - geograph.org.uk - 7226557.jpg",
+  "credit": "Rob Farrow, CC BY-SA 2.0",
+  "cat": "buoys",
+  "q": "recognise a safe water mark"
+ },
+ {
+  "name": "isolated.jpg",
+  "src": "Isolated danger 20070928.jpg",
+  "credit": "Krzysztof Maria Różański, CC BY 3.0",
+  "cat": "buoys",
+  "q": "recognise an isolated danger mark"
+ },
+ {
+  "name": "special.jpg",
+  "src": "Buoy - Special mark - yellow - MH 2 - Madroelhaven - Port of Rotterdam - pic1.jpg",
+  "credit": "AgainErick, CC BY-SA 4.0",
+  "cat": "buoys",
+  "q": "What colour is a special mark"
+ },
+ {
+  "name": "gascarrier.jpg",
+  "src": "2023-05-20 02 LNG tanker, GULF ENERGY - IMO 7390143.jpg",
+  "credit": "Gordon Leggett, CC BY-SA 4.0",
+  "cat": "fire",
+  "q": "cargo area of a gas carrier"
+ },
+ {
+  "name": "aldis.jpg",
+  "src": "Royal Yacht Britannia signal lamp - geograph.org.uk - 5017416.jpg",
+  "credit": "Peter Evans, CC BY-SA 2.0",
+  "cat": "equipment",
+  "q": "daylight signalling lamp"
+ },
+ {
+  "name": "bell.jpg",
+  "src": "Ship bell 3097.jpg",
+  "credit": "Chris Light, CC BY-SA 4.0",
+  "cat": "signals",
+  "q": "what does a vessel at anchor sound\\?"
+ },
+ {
+  "name": "anchorball.jpg",
+  "src": "US Navy 050913-N-2984R-005 Quartermaster 2nd Class Jessica Pulido prepares to fly a ball day shape to signify that the Nimitz-class aircraft carrier USS Harry S. Truman (CVN 75) is at anchor.jpg",
+  "credit": "U.S. Navy, public domain",
+  "cat": "signals",
+  "q": "Which day shape is shown by a vessel at anchor"
+ },
+ {
+  "name": "gmdss.jpg",
+  "src": "SAILOR 2000 GMDSS console.jpg",
+  "credit": "Slawomirs, CC BY-SA 4.0",
+  "cat": "distress",
+  "q": "What is GMDSS Sea Area A1"
+ },
+ {
+  "name": "echosounder.jpg",
+  "src": "Circa 1980 Nitto DF 2510 marine depth sounder made in Japan view 2.jpg",
+  "credit": "R. Henrik Nilsson, CC BY 4.0",
+  "cat": "equipment",
+  "q": "What does an echo sounder measure"
+ },
+ {
+  "name": "telegraph.jpg",
+  "src": "Engine order telegraph close-up.jpg",
+  "credit": "TedColes, CC BY-SA 4.0",
+  "cat": "equipment",
+  "q": "What is the engine order telegraph for"
+ },
+ {
+  "name": "ows.jpg",
+  "src": "Eco Stream Oily Water Separator.jpg",
+  "credit": "Hsoules1, CC BY-SA 3.0",
+  "cat": "duties",
+  "q": "maximum oil content of bilge water"
  },
  {
   "name": "flag-a.png",

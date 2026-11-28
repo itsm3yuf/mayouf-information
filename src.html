@@ -203,34 +203,27 @@ let run = null, tick = null, autoTimer = null, autoTok = 0;
 const ALL = []; CATS.forEach(([id])=> BANK[id].forEach((q,i)=> ALL.push({id:id+":"+i,cat:id,n:i,q})));
 const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]} return a };
 const t = () => T[S.lang];
-// Picture for a question: the exact flag when the question is about one, else a photo of its subject, else the chapter's photo
-const PIC_RULES = [
-  [/anchor|windlass|shackle|hawse|gypsy|bitter end|spurling|chain locker|scope/, "anchor"],
-  [/mooring|fairlead|bitts|spring line|breast line/, "mooring"],
-  [/load line|plimsoll|freeboard/, "loadline"], [/dry-dock/, "drydock"],
-  [/bulk cargo|imsbc|group a solid|angle of repose/, "bulk"], [/tanker|type a ship/, "tanker"],
-  [/cardinal|isolated danger|safe water|special mark|wreck/, "cardinal"], [/lateral|iala|preferred channel/, "lateral"],
-  [/radar|arpa|cpa|ecdis|racon|vrm|\bais\b/, "radar"],
-  [/epirb|sart|cospas|locating device/, "epirb"],
-  [/vhf|channel|mayday|pan pan|securite|dsc|navtex|seelonce|distress (call|message|alert)/, "vhf"],
-  [/immersion suit|thermal protective|tpa/, "immersion"], [/extinguisher|co2|foam/, "extinguisher"],
-  [/tow|tug|bollard pull|girting|asd/, "tug"], [/bridge windows|look-out|officer of the watch|pilot/, "bridge"],
-  [/\bimo\b|solas chapter|stcw|isps|ism code|maritime labour/, "imo"], [/oil|marpol|sewage|garbage|sulphur|ballast water/, "oil"]
-];
-const PIC_CHAPTER = {ships:"ship",tugs:"tug",signals:"ship",buoys:"lateral",equipment:"radar",distress:"epirb",evacuation:"immersion",fire:"firedrill",duties:"imo",pollution:"oil"};
-function picFor(it){
-  const q = it.q[0], f = q.match(/code flags? ([A-Z])\b/);
-  if(f && IMG_CREDIT["flag-" + f[1].toLowerCase() + ".png"]) return "flag-" + f[1].toLowerCase() + ".png";
-  const low = q.toLowerCase(), hit = PIC_RULES.find(r => r[0].test(low));
-  return (hit ? hit[1] : PIC_CHAPTER[it.cat]) + ".jpg";
+// Pictures: a question shows a picture only when one was chosen for exactly that question. No picture is used twice.
+const PIC = {};
+function buildPics(){
+  IMG.forEach(im=>{
+    if(im.n.indexOf("flag-") === 0){
+      const L = im.n.charAt(5).toUpperCase(), hit = ALL.find(x=> !PIC[x.id] && new RegExp("code flags? " + L + "\\b").test(x.q[0]));
+      if(hit) PIC[hit.id] = im; return;
+    }
+    const re = new RegExp(im.q, "i"), hit = ALL.find(x=> x.cat === im.cat && !PIC[x.id] && re.test(x.q[0]));
+    if(hit) PIC[hit.id] = im;
+  });
 }
 function paintPic(it){
-  const name = picFor(it), fig = $("qPic"), img = $("qImg");
-  fig.classList.toggle("flag", name.indexOf("flag-") === 0);
+  const im = PIC[it.id], fig = $("qPic"), img = $("qImg");
+  if(!im){ fig.classList.remove("on"); img.removeAttribute("data-n"); return; }
+  fig.classList.toggle("flag", im.n.indexOf("flag-") === 0);
   img.onload = ()=> fig.classList.add("on"); img.onerror = ()=> fig.classList.remove("on");
-  if(img.getAttribute("data-n") !== name){ fig.classList.remove("on"); img.setAttribute("data-n", name); img.src = "img/" + name; }
-  $("qCred").textContent = (IMG_CREDIT[name] || "") + " · Wikimedia Commons";
+  if(img.getAttribute("data-n") !== im.n){ fig.classList.remove("on"); img.setAttribute("data-n", im.n); img.src = "img/" + im.n; }
+  $("qCred").textContent = im.c + " · Wikimedia Commons";
 }
+buildPics();
 // Text of one question in the current language: [question, correct, wrong, wrong, wrong, reference, explanation]
 function tx(it){
   const q = it.q;
