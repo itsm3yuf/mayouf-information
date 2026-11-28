@@ -46,10 +46,10 @@ ships: [
 ["What is dunnage?","Material, usually wood, used to protect and support cargo","A type of rope","Waste oil","Ballast water","Cargo work","It keeps cargo off the steel and lets air circulate."],
 ["What is the stowage factor?","The volume occupied by one tonne of a cargo","The weight of one container","The number of holds","The speed of loading","Cargo work","Heavy cargoes such as iron ore have a low stowage factor."],
 ["What is a twistlock?","A device that locks containers together at their corners","A lock on a watertight door","A knot in a mooring line","A valve on a tank","Container shipping","It fits into the corner castings."],
-["Which dangerous goods are in IMDG Class 3?","Flammable liquids","Explosives","Corrosives","Radioactive material","IMDG Code","Petrol and many paints belong to it."],
-["Which dangerous goods are in IMDG Class 1?","Explosives","Gases","Flammable liquids","Toxic substances","IMDG Code","Ammunition and fireworks belong to it."],
-["Which dangerous goods are in IMDG Class 8?","Corrosives","Explosives","Flammable solids","Gases","IMDG Code","Acids and battery fluid belong to it."],
-["Which dangerous goods are in IMDG Class 7?","Radioactive material","Oxidising substances","Flammable liquids","Corrosives","IMDG Code","The label carries the trefoil symbol."]
+["Which dangerous goods are in IMDG Class 4.1?","Flammable solids","Explosives","Corrosives","Radioactive material","IMDG Code","Matches and sulphur belong to it."],
+["Which dangerous goods are in IMDG Class 6.1?","Toxic substances","Gases","Flammable liquids","Explosives","IMDG Code","The label shows a skull and crossbones."],
+["Which dangerous goods are in IMDG Class 9?","Miscellaneous dangerous substances and articles","Explosives","Flammable solids","Gases","IMDG Code","Lithium batteries belong to it."],
+["Which dangerous goods are in IMDG Class 4.3?","Substances that give off flammable gases in contact with water","Oxidising substances","Flammable liquids","Corrosives","IMDG Code","Calcium carbide is an example; water must not be used on them."]
 ],
 duties: [
 ["Which disaster led to the first SOLAS Convention?","The sinking of the Titanic in 1912","The Torrey Canyon grounding","The Exxon Valdez spill","The Herald of Free Enterprise capsize","SOLAS history","The first version was adopted in 1914."],
