@@ -154,13 +154,6 @@
   "q": "main purpose of a bulbous bow"
  },
  {
-  "name": "propeller.jpg",
-  "src": "Propeller and rudder Gerd Knutsen.jpg",
-  "credit": "Hervé Cozanet, CC BY-SA 3.0",
-  "cat": "ships",
-  "q": "single right-handed propeller"
- },
- {
   "name": "gyro.jpg",
   "src": "US Navy 070716-N-2510R-002 Lt. Cmdr. George Brickhouse looks through a bearing circle to check his true bearing with a gyrocompass repeater at the Marine Safety International ship-handling complex.jpg",
   "credit": "U.S. Navy, public domain",
@@ -203,13 +196,6 @@
   "q": "What information does NAVTEX provide"
  },
  {
-  "name": "scba.jpg",
-  "src": "Firefighter Breathing Apparatus (9459177482).jpg",
-  "credit": "NIST, public domain",
-  "cat": "fire",
-  "q": "cylinder of a fire-fighter's breathing apparatus hold"
- },
- {
   "name": "fireblanket.jpg",
   "src": "Fire-blanket-on-display.jpg",
   "credit": "JonathanLamb, public domain",
@@ -231,13 +217,6 @@
   "q": "sprinkler heads in accommodation"
  },
  {
-  "name": "voith.jpg",
-  "src": "Voith Schneider propeller on Woolwich Ferry.JPG",
-  "credit": "Chris McKenna, CC BY-SA 4.0",
-  "cat": "tugs",
-  "q": "What kind of propulsion is a Voith Schneider"
- },
- {
   "name": "greenbuoy.jpg",
   "src": "Buoy - Lateral mark - green - starboard - Eemhaven - Nieuwe Maas - wide.jpg",
   "credit": "AgainErick, CC BY-SA 4.0",
@@ -250,13 +229,6 @@
   "credit": "Rob Farrow, CC BY-SA 2.0",
   "cat": "buoys",
   "q": "recognise a safe water mark"
- },
- {
-  "name": "isolated.jpg",
-  "src": "Isolated danger 20070928.jpg",
-  "credit": "Krzysztof Maria Różański, CC BY 3.0",
-  "cat": "buoys",
-  "q": "recognise an isolated danger mark"
  },
  {
   "name": "special.jpg",
@@ -299,13 +271,6 @@
   "credit": "Slawomirs, CC BY-SA 4.0",
   "cat": "distress",
   "q": "What is GMDSS Sea Area A1"
- },
- {
-  "name": "echosounder.jpg",
-  "src": "Circa 1980 Nitto DF 2510 marine depth sounder made in Japan view 2.jpg",
-  "credit": "R. Henrik Nilsson, CC BY 4.0",
-  "cat": "equipment",
-  "q": "What does an echo sounder measure"
  },
  {
   "name": "telegraph.jpg",
