@@ -35,11 +35,11 @@ def segments(text):
     out, pos = [], 0
     for m in LATIN_RE.finditer(text):
         ar = text[pos:m.start()]
-        if re.search(r"[؀-ۿ0-9]", ar): out.append((AR_VOICE, ar.strip()))
+        if re.search("[\u0621-\u064A0-9]", ar): out.append((AR_VOICE, ar.strip()))
         en = " ".join(SAY_EN.get(w, w) for w in m.group(0).split(" "))
         out.append((EN_VOICE, en)); pos = m.end()
     ar = text[pos:]
-    if re.search(r"[؀-ۿ0-9]", ar): out.append((AR_VOICE, ar.strip()))
+    if re.search("[\u0621-\u064A0-9]", ar): out.append((AR_VOICE, ar.strip()))
     return out or [(AR_VOICE, text)]
 
 async def tts(voice, words, path):
