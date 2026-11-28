@@ -1,8 +1,8 @@
 // Mayouf Information service worker.
 // Network first: when the phone is online every file comes fresh from the site, so an update
 // published once reaches everyone on their next open. The cache is only the offline copy.
-const CACHE = "mayouf-2.7.0";
-const SHELL = ["./","index.html","data/en1.js","data/en2.js","data/en3.js","data/en4.js","data/ar.js","voice-text.js","data/img.js","hero.jpg","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png"];
+const CACHE = "mayouf-2.8.0";
+const SHELL = ["./","index.html","data/en.js","data/ar.js","voice-text.js","data/img.js","hero.jpg","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png"];
 self.addEventListener("install", e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting()));
 });
