@@ -251,7 +251,12 @@ let sayTimer = null;
 function speak(text, done){
   let fired = false; const fin = ()=>{ if(fired) return; fired = true; if(done) done(); };
   try{
-    if(!S.voice || !("speechSynthesis" in window)) return fin();
+    if(!S.voice) return fin();
+    // Inside the Android app there is no browser speech, so English is read by the phone's own engine
+    if(!("speechSynthesis" in window)){
+      if(window.NativeTTS && S.lang !== "ar"){ try{ NativeTTS.speak(text); }catch(e){} setTimeout(fin, Math.min(40000, 1500 + text.length*75)); return; }
+      return fin();
+    }
     const ar = S.lang==="ar";
     // In Arabic, the English term kept in brackets is for the eye only
     if(ar) text = text.replace(/\s*\([^()\u0600-\u06FF]*\)/g, "");
@@ -270,7 +275,7 @@ function speak(text, done){
 // Arabic is read from recorded clips so it does not depend on the phone having an Arabic voice.
 // A clip that is missing or cannot load falls back to the phone's own voice for that sentence.
 const player = new Audio(); player.preload = "auto"; let seqTok = 0;
-function stopVoice(){ seqTok++; clearTimeout(sayTimer); try{ player.onended = player.onerror = null; player.pause(); }catch(e){} try{ speechSynthesis.cancel(); }catch(e){} }
+function stopVoice(){ seqTok++; clearTimeout(sayTimer); try{ player.onended = player.onerror = null; player.pause(); }catch(e){} try{ speechSynthesis.cancel(); }catch(e){} try{ if(window.NativeTTS) NativeTTS.stop(); }catch(e){} }
 function say(parts, done){
   stopVoice();
   if(!S.voice) return done && done();
@@ -389,7 +394,7 @@ function answer(k){
   // Wrong answer: read the correct one, then move on without waiting for a tap
   const tok = ++autoTok, at = run, idx = run.i;
   const go = ()=>{ clearTimeout(autoTimer); autoTimer = setTimeout(()=>{ if(tok===autoTok && run===at && run.i===idx && $("quiz").classList.contains("on")) next(); }, 900); };
-  if(S.voice && "speechSynthesis" in window){
+  if(S.voice && ("speechSynthesis" in window || S.lang === "ar" || window.NativeTTS)){
     say(parts, go);
     // safety net if the phone never reports the end of speech
     autoTimer = setTimeout(()=>{ if(tok===autoTok) go(); }, Math.min(40000, 6000 + line.length*110));
@@ -436,7 +441,7 @@ $("btnLang").onclick = ()=>{
 window.__back = ()=>{ if($("home").classList.contains("on")) return false; $("btnBack").onclick(); return true; };
 
 // Install: Android offers a prompt; iPhone needs the Share menu
-const VERSION = "2.4.0";
+const VERSION = "2.4.1";
 $("ver").textContent = "Mayouf Information · v" + VERSION;
 // A phone keeps an installed app alive in the background, so reopening it does not reload the page.
 // Ask the site for its version whenever the app comes back to the front, and reload when it is newer.
